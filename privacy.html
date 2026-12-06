@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Paperix</title>
-  <meta name="description" content="Paperix's privacy policy. The short version: Paperix collects nothing.">
+  <meta name="description" content="Paperix's privacy policy. The short version: Paperix collects nothing, has no server and no account, and keeps your scans on your device unless you turn on iCloud sync.">
   <meta name="theme-color" content="#f4efe6">
 
   <!-- iOS Smart App Banner: native install banner shown only in Safari on iPhone/iPad. -->
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paperix">
   <meta property="og:title" content="Privacy Policy — Paperix">
-  <meta property="og:description" content="Paperix collects nothing. No network code, no accounts, no analytics, no tracking. Everything stays on your device.">
+  <meta property="og:description" content="Paperix collects nothing. No accounts, no analytics, no tracking, no Paperix server. Your scans stay on your device unless you turn on iCloud sync.">
   <meta property="og:url" content="https://abhijitbansal.github.io/paperix-site/privacy.html">
   <meta property="og:image" content="https://abhijitbansal.github.io/paperix-site/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -47,91 +47,143 @@
   <header class="page">
     <div class="kicker">Paperix · privacy</div>
     <h1>Privacy Policy</h1>
-    <p class="mono">Last updated: 26 July 2026</p>
+    <p class="mono">Last updated: 6 December 2026</p>
   </header>
 
   <main class="prose">
     <p class="lede">
       Paperix is a document-scanning app for iPhone and iPad. This page
       describes what data Paperix handles and what it does with it. The short
-      version: it doesn't handle any of your data anywhere outside your device.
+      version: Paperix has no server and no account, and nothing leaves your
+      device unless you choose to share it or turn on iCloud sync, which uses
+      your own Apple iCloud.
     </p>
 
     <h2>What Paperix collects</h2><div class="rule"></div>
     <p>
       <strong>Nothing.</strong> Paperix has no accounts, no analytics, no
-      crash-reporting SDK, no advertising identifiers, and no third-party
-      network code or servers of any kind. The only network activity the app
-      can ever trigger is the optional iCloud sync described below, and that
-      goes straight to your own Apple iCloud — never to a Paperix server,
+      crash-reporting SDK, no advertising identifiers and no third-party code.
+      The app contains no networking code of its own, so it cannot send your
+      data to us or anyone else. The only data that ever moves off your device
+      without a share action from you is the optional iCloud sync described
+      below, and that goes to your own Apple iCloud, never to a Paperix server,
       because there isn't one.
     </p>
 
     <h2>Where your scans live</h2><div class="rule"></div>
     <p>
       Scans are saved as PDF files in the app's Documents folder on your device.
-      By default they are not synced, uploaded, or transmitted anywhere by
-      Paperix. If you choose to share a scan via the iOS share sheet — to Mail,
-      Messages, AirDrop, Files, iCloud Drive, or any other destination — that
-      destination's privacy policy governs what happens to the file from that
-      point forward.
+      By default they stay on that device. If you choose to share a scan with
+      the iOS share sheet, to Mail, Messages, AirDrop, Files, iCloud Drive or
+      any other destination, that destination's privacy policy governs what
+      happens to the file from then on.
     </p>
     <p>
-      If you have iCloud Backup enabled at the system level, your scans may be
-      included in your encrypted iCloud Backup. That is governed by Apple's
-      privacy policy, not ours.
+      If you back up your device with iCloud Backup or a computer, Paperix's
+      files may be part of that backup. Apple's terms govern the backup, not
+      ours.
     </p>
 
-    <h2>iCloud sync (opt-in)</h2><div class="rule"></div>
+    <h2>iCloud sync (off by default)</h2><div class="rule"></div>
     <p>
-      Off by default. If you turn it on, your scans sync across your own
-      devices through your own private Apple iCloud account — there is no
+      Sync is opt-in. If you turn it on, your scans are moved into Paperix's
+      private iCloud container so they appear on all your devices. There is no
       Paperix account and no third-party server in the path; Apple's iCloud
-      privacy policy governs data in transit and at rest there. Your on-device
-      AI search index is never included in sync — it stays local and is
-      rebuilt per device, so it never clutters your iCloud storage.
+      privacy policy governs the data in transit and at rest.
+    </p>
+    <ul>
+      <li><strong>What syncs:</strong> your scan PDFs, folders and Trash. The
+        text Paperix recognises and the summaries it writes are saved in a
+        hidden <code>.paperix-index</code> folder beside each scan, so they sync
+        with it.</li>
+      <li><strong>What never syncs:</strong> the search index of embedding
+        vectors that powers Ask Paperix (kept in the app's Application Support
+        folder, rebuilt on each device) and the original page images Paperix
+        keeps so you can re-process a scan (also kept on the device that made
+        them).</li>
+      <li><strong>Turning sync off</strong> copies your scans back to this
+        device and leaves them in iCloud, so your other devices keep theirs.
+        Nothing is deleted from iCloud by turning sync off.</li>
+      <li><strong>Remove scans from iCloud</strong> is a separate action in
+        About, behind a confirmation. It works only while sync is off and only
+        when every scan it would delete is already on this device, byte for
+        byte.</li>
+    </ul>
+
+    <h2>Camera, Photos, contacts and calendar</h2><div class="rule"></div>
+    <ul>
+      <li><strong>Camera.</strong> Paperix uses the camera only while you are
+        scanning. Frames are processed on your device by Apple's Vision
+        framework.</li>
+      <li><strong>Importing from Photos.</strong> You pick photos in Apple's
+        system photo picker; Paperix receives only the ones you pick.</li>
+      <li><strong>Keep Photos in sync (off by default).</strong> When you turn
+        it on, or when you choose “Export to Photos now”, Paperix saves your
+        scans to Photos as page images, in a “Paperix” folder with one album per
+        Paperix folder. This needs full read and write access to your Photos,
+        because Paperix has to find the albums it created so nothing is added
+        twice. Paperix does not browse your other photos, and it never deletes
+        anything from Photos. If you use iCloud Photos, Apple syncs those images
+        under Apple's terms.</li>
+      <li><strong>Contacts.</strong> When a scanned business card offers to save
+        a contact, Paperix opens Apple's contact screen and nothing is saved
+        until you confirm.</li>
+      <li><strong>Calendar.</strong> When a scan offers to add an event, Paperix
+        asks for write-only calendar access and adds the event only after you
+        confirm. It never reads your existing events.</li>
+    </ul>
+
+    <h2>Face ID and App Lock</h2><div class="rule"></div>
+    <p>
+      The privacy lock is optional. If you turn it on, Paperix asks for Face ID
+      or your device passcode each time you return, and the lock covers the whole
+      app, including any document or answer left open. Face ID and your passcode
+      are handled by iOS; Paperix never sees them. Your scans stay visible in the
+      Files app, because the lock protects the Paperix app, not the files.
     </p>
 
-    <h2>Camera and photo access</h2><div class="rule"></div>
+    <h2>Home Screen widget and share extensions</h2><div class="rule"></div>
     <p>
-      Paperix requests camera access to capture documents. The camera permission
-      is used only while you are actively scanning, and frames are processed
-      on-device by Apple's Vision framework.
-    </p>
-    <p>
-      Paperix may request "Add to Photos" permission when you choose to save a
-      PDF to your Photo Library. Paperix does not request "Read Photos" access —
-      it never reads your photo library.
+      The widget shows the names and thumbnails of your six most recent scans.
+      Paperix stores that snapshot in an App Group container shared only with the
+      Paperix app and its own extensions on your device. The widget hides it
+      while App Lock is on. The Share and “Save to Paperix” extensions copy a
+      file you send to Paperix into the same on-device container, and the app
+      imports it the next time it opens. The “Extract Text” extension recognises
+      text on your device.
     </p>
 
     <h2>On-device text recognition</h2><div class="rule"></div>
     <p>
       After each scan, Paperix runs Apple's on-device text recognition
-      (<code>VNRecognizeTextRequest</code>) so the resulting PDFs are searchable.
-      The recognized text is embedded inside the PDF file as an invisible text
-      layer and is stored only with the PDF. No text is transmitted anywhere.
+      (<code>VNRecognizeTextRequest</code>) so your PDFs are searchable. The
+      recognised text is embedded in the PDF as an invisible layer, and a copy
+      with its layout is kept in the hidden <code>.paperix-index</code> folder
+      beside the scan. No text is transmitted anywhere by Paperix.
     </p>
 
     <h2>On-device AI (Analyze and Ask Paperix)</h2><div class="rule"></div>
     <p>
-      Paperix offers AI features — summarization, key points, follow-up questions
-      about a document, and a cross-document "Ask Paperix" surface that returns
-      answers with citations. <strong>Every step runs on your device</strong>
-      using Apple's Foundation Models framework (large language model) and the
-      Natural Language framework (embeddings). Both execute on the Neural Engine.
-      No document content, embedding, query, or model output is transmitted off
-      the device, ever.
+      Summaries, key points, follow-up questions and the cross-document “Ask
+      Paperix” feature <strong>run entirely on your device</strong>, using
+      Apple's Foundation Models and Natural Language frameworks. No document
+      content, embedding, question or answer is sent to Paperix or anyone else.
+      Paperix keeps an index of embedding vectors in its Application Support
+      folder (outside your library, so it never syncs) to answer quickly. These
+      features need a device that supports Apple Intelligence; on other devices
+      they are hidden and the rest of Paperix works the same.
     </p>
+
+    <h2>Diagnostics and reporting a problem</h2><div class="rule"></div>
     <p>
-      Paperix maintains a small index of embedding vectors for your documents
-      inside the app's Documents folder so questions can be answered quickly
-      without re-processing every scan on every launch. This index is local-only
-      and lives next to your scans.
-    </p>
-    <p>
-      AI features require Apple Intelligence, which is supported on iPhone 15 Pro
-      and later, and on iPad with M-series chips. On older devices the AI
-      features are simply hidden and the rest of Paperix works the same.
+      Paperix keeps a small diagnostic log on your device, in its Application
+      Support folder. It holds technical events such as error codes, timings and
+      file names, never the text of your scans, and it never leaves the device by
+      itself. You can read it in About. If you choose “Report a problem”, Paperix
+      opens a message in your own mail app (or the share sheet) addressed to
+      Paperix support, with your description and, only if you switch it on, the
+      diagnostic log pasted in. You read it and tap Send yourself. Paperix never
+      sends anything by itself.
     </p>
 
     <h2>Children</h2><div class="rule"></div>
@@ -142,10 +194,9 @@
 
     <h2>Changes</h2><div class="rule"></div>
     <p>
-      If a future version of Paperix ever adds a feature that changes how data
-      is handled, this policy will be updated and the App Store listing will
-      say so clearly. Existing local data stays local unless you explicitly
-      opt in to something new.
+      If a future version of Paperix changes how data is handled, this policy
+      will be updated and the App Store listing will say so clearly. Existing
+      local data stays local unless you explicitly opt in to something new.
     </p>
 
     <h2>Contact</h2><div class="rule"></div>
