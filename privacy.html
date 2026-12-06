@@ -55,8 +55,9 @@
       Paperix is a document-scanning app for iPhone and iPad. This page
       describes what data Paperix handles and what it does with it. The short
       version: Paperix has no server and no account, and nothing leaves your
-      device unless you choose to share it or turn on iCloud sync, which uses
-      your own Apple iCloud.
+      device unless you choose to share it, turn on iCloud sync (which uses
+      your own Apple iCloud), or tap a link or address Paperix found in a scan
+      to open it.
     </p>
 
     <h2>What Paperix collects</h2><div class="rule"></div>
@@ -64,10 +65,11 @@
       <strong>Nothing.</strong> Paperix has no accounts, no analytics, no
       crash-reporting SDK, no advertising identifiers and no third-party code.
       The app contains no networking code of its own, so it cannot send your
-      data to us or anyone else. The only data that ever moves off your device
-      without a share action from you is the optional iCloud sync described
-      below, and that goes to your own Apple iCloud, never to a Paperix server,
-      because there isn't one.
+      data to us or anyone else. Without a share action from you, data leaves
+      your device in only two ways, both started by you: the optional iCloud
+      sync described below, which goes to your own Apple iCloud and never to a
+      Paperix server, because there isn't one; and opening a link or address
+      from a scan, described under “Links and addresses in a scan”.
     </p>
 
     <h2>Where your scans live</h2><div class="rule"></div>
@@ -133,6 +135,16 @@
         confirm. It never reads your existing events.</li>
     </ul>
 
+    <h2>Links and addresses in a scan</h2><div class="rule"></div>
+    <p>
+      When Paperix finds a web link or a street address in a scan, it offers a
+      smart action. Nothing is sent until you tap it. <strong>Open in
+      browser</strong> loads the link in an in-app Safari view, so the website
+      you open sees the request. <strong>Open in Maps</strong> sends the address
+      you tapped to Apple Maps. Those services' own terms and privacy policies
+      apply from then on. Paperix never opens a link or an address by itself.
+    </p>
+
     <h2>Face ID and App Lock</h2><div class="rule"></div>
     <p>
       The privacy lock is optional. If you turn it on, Paperix asks for Face ID
@@ -178,12 +190,16 @@
     <p>
       Paperix keeps a small diagnostic log on your device, in its Application
       Support folder. It holds technical events such as error codes, timings and
-      file names, never the text of your scans, and it never leaves the device by
-      itself. You can read it in About. If you choose “Report a problem”, Paperix
-      opens a message in your own mail app (or the share sheet) addressed to
-      Paperix support, with your description and, only if you switch it on, the
-      diagnostic log pasted in. You read it and tap Send yourself. Paperix never
-      sends anything by itself.
+      file names. File names can come from the text on your scans, because
+      Paperix can name a scan from its title, so the log can contain words from
+      your scans. It never leaves the device by itself. You can read it in
+      About. If you choose “Report a problem”, Paperix opens a message in your
+      own mail app (or the share sheet) addressed to Paperix support. The
+      message always includes your description and technical details: the app
+      version and build, the build's source branch and commit, your device
+      model, your iOS version, and your language and region setting. It
+      includes the diagnostic log only if you switch that on. You read the
+      message and tap Send yourself. Paperix never sends anything by itself.
     </p>
 
     <h2>Children</h2><div class="rule"></div>
