@@ -94,13 +94,13 @@
       privacy policy governs the data in transit and at rest.
     </p>
     <ul>
-      <li><strong>What syncs:</strong> your scan PDFs, folders and Trash. The
-        text Paperix recognises and the summaries it writes are saved in a
-        hidden <code>.paperix-index</code> folder beside each scan, so they sync
-        with it.</li>
-      <li><strong>What never syncs:</strong> the search index of embedding
-        vectors that powers Ask Paperix (kept in the app's Application Support
-        folder, rebuilt on each device) and the original page images Paperix
+      <li><strong>What syncs:</strong> your scan PDFs, folders and Trash.</li>
+      <li><strong>What never syncs:</strong> the text Paperix recognises with
+        its layout and the summaries it writes (kept in the app's Application
+        Support folder on each device, not in your library), the search index
+        of embedding vectors that powers Ask Paperix (kept in the app's
+        Application Support folder, rebuilt on each device) and the original
+        page images Paperix
         keeps so you can re-process a scan (also kept on the device that made
         them).</li>
       <li><strong>Turning sync off</strong> copies your scans back to this
@@ -111,6 +111,12 @@
         when every scan it would delete is already on this device, byte for
         byte.</li>
     </ul>
+    <p>
+      An earlier version of Paperix saved recognised text and summaries beside
+      your scans, in a hidden <code>.paperix-index</code> folder. If you use
+      iCloud sync, those copies remain in your iCloud library. This version no
+      longer saves new ones there.
+    </p>
 
     <h2>Camera, Photos, contacts and calendar</h2><div class="rule"></div>
     <ul>
@@ -170,8 +176,8 @@
       After each scan, Paperix runs Apple's on-device text recognition
       (<code>VNRecognizeTextRequest</code>) so your PDFs are searchable. The
       recognised text is embedded in the PDF as an invisible layer, and a copy
-      with its layout is kept in the hidden <code>.paperix-index</code> folder
-      beside the scan. No text is transmitted anywhere by Paperix.
+      with its layout is kept in the app's Application Support folder on this
+      device. No text is transmitted anywhere by Paperix.
     </p>
 
     <h2>On-device AI (Analyze and Ask Paperix)</h2><div class="rule"></div>
