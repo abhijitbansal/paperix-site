@@ -3,207 +3,200 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paperix — Private offline document scanner for iPhone</title>
-  <meta name="description" content="Paperix is a private, on-device document scanner for iPhone and iPad. Scan to searchable PDFs, then summarize any scan or ask questions across your whole library — every step on your device. No cloud, no accounts, no tracking.">
-  <meta name="theme-color" content="#f4efe6">
+  <title>Paperix: private document scanner with on-device AI</title>
+  <meta name="description" content="Paperix scans your papers, makes them searchable and answers questions about them, on your iPhone or iPad. No server, no account, no tracking. Free.">
+  <meta name="theme-color" content="#0d2f33">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 
-  <!-- iOS Smart App Banner: native "install" banner shown only in Safari on iPhone/iPad. -->
+  <!-- Safari on iPhone and iPad shows its own install banner from this. -->
   <meta name="apple-itunes-app" content="app-id=6770402925">
-
   <link rel="canonical" href="https://abhijitbansal.github.io/paperix-site/">
 
-  <!-- Open Graph / link unfurl. ABSOLUTE URLs are mandatory: Teams/Slack/iMessage crawlers
-       cannot resolve relative og:image paths, and the large-image card is what makes Teams
-       upgrade a bare URL to a titled link. og:image dimensions must match the real file. -->
+  <!-- Link previews need absolute URLs and the image's real size. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paperix">
-  <meta property="og:title" content="Paperix — Private AI document scanner">
-  <meta property="og:description" content="Scan to searchable PDFs, then summarize any scan or ask questions across your whole library — all on your iPhone. Nothing leaves your device unless you share, sync or open it.">
+  <meta property="og:title" content="Your papers are nobody else’s business.">
+  <meta property="og:description" content="Paperix scans, searches and answers questions about your documents on your iPhone. Nothing leaves your device unless you share, sync or open it.">
   <meta property="og:url" content="https://abhijitbansal.github.io/paperix-site/">
   <meta property="og:image" content="https://abhijitbansal.github.io/paperix-site/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Paperix — private, on-device document scanner for iPhone and iPad.">
+  <meta property="og:image:alt" content="A red filing folder that reads: Your papers are nobody else’s business. Paperix.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Paperix — Private AI document scanner">
-  <meta name="twitter:description" content="Scan to searchable PDFs, then summarize any scan or ask questions across your whole library — all on your iPhone. Nothing leaves your device unless you share, sync or open it.">
+  <meta name="twitter:title" content="Your papers are nobody else’s business.">
+  <meta name="twitter:description" content="Paperix scans, searches and answers questions about your documents on your iPhone. Free, with no account.">
   <meta name="twitter:image" content="https://abhijitbansal.github.io/paperix-site/assets/og-image.png">
 
   <link rel="icon" type="image/png" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; form-action 'none'; base-uri 'self'">
+  <script src="assets/home.js" defer></script>
 </head>
-<body>
-<div class="wrap">
+<body class="on-home">
+<a class="skip" href="#main">Skip to content</a>
 
-  <nav class="site">
-    <img src="assets/app-icon-64.png" alt="">
-    <span class="name">Paperix</span>
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="features.html">Features</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="support.html">Support</a>
+<header class="top">
+  <nav aria-label="Site">
+    <a class="tab tab-home" href="index.html" aria-current="page"><img src="assets/app-icon-128.png" alt="" width="128" height="128"><span class="brand">Paperix</span></a>
+    <a class="tab tab-features" href="features.html">Features</a>
+    <a class="tab tab-privacy" href="privacy.html">Privacy</a>
+    <a class="tab tab-support" href="support.html">Support</a>
   </nav>
+</header>
 
-  <main>
-    <header class="page">
-      <div class="hero">
-        <div class="hero-copy">
-          <span class="ondevice">On device</span>
-          <div class="kicker">Paperix · for iPhone &amp; iPad</div>
-          <h1>Scan, search,<br>and <em>ask</em>.</h1>
-          <p class="lead">
-            Paperix turns paper into searchable PDFs, then lets you summarize
-            any scan or ask questions across your whole library — <b>every step
-            on your device.</b> No accounts, no cloud, no analytics, no tracking.
-          </p>
-          <div class="cta-row">
-            <a class="appstore-badge" href="https://apps.apple.com/app/id6770402925" aria-label="Download Paperix on the App Store">
-              <svg class="apple-logo" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-              <span class="appstore-badge-text"><small>Download on the</small>App&nbsp;Store</span>
-            </a>
-            <a class="cta-quiet" href="features.html">See every feature →</a>
+<main id="main">
+
+  <section class="folder red hero">
+    <h1>Your papers are nobody else’s business.</h1>
+    <div class="hero-copy">
+      <p class="lede">Paperix scans, searches and answers questions about your documents on your iPhone. There is no server to send them to.</p>
+      <a class="get" href="https://apps.apple.com/app/id6770402925">Get Paperix on the App Store</a>
+      <p class="terms">Free for iPhone and iPad</p>
+    </div>
+    <div class="hero-stage">
+      <div class="sheet-of sheet-a"><img src="assets/screens/lease-page.webp" alt="" width="744" height="964"></div>
+      <div class="sheet-of sheet-b"><img src="assets/screens/lease-page.webp" alt="" width="744" height="964"></div>
+      <div class="screen"><img src="assets/screens/keypoints.webp" alt="Paperix showing the key points of a lease: property, 12-month term, start date, monthly rent of $1,850 and security deposit." width="760" height="1540"></div>
+    </div>
+    <div class="pocket" aria-hidden="true"><i></i><svg viewBox="0 0 380 232" preserveAspectRatio="xMidYMin slice"><path d="M0 0H14C52 0 62 52 190 52S328 0 366 0H380V232H0Z"/></svg><i></i></div>
+  </section>
+
+  <section class="folder petrol" aria-labelledby="find">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
+    <div class="head">
+      <h2 id="find">Find the one line you need.</h2>
+      <p class="lede">Paperix reads every page you scan, so a word you remember brings the paper back. Words can be far apart and in any order.</p>
+    </div>
+
+    <div class="find">
+      <div>
+      <div class="paper demo" id="demo">
+        <div role="search" id="demo-search" hidden>
+          <label class="vh" for="q">Search five sample scans</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Search five sample scans">
+          </div>
+          <div class="tries" role="group" aria-label="Searches to try">
+            <button type="button">rent late</button>
+            <button type="button">downtown parking</button>
+            <button type="button">Okafor</button>
+            <button type="button">2026</button>
           </div>
         </div>
-        <div class="hero-art">
-          <div class="device"><img src="assets/shots/library.png" alt="Paperix library — a list of scanned documents with OCR badges, dates, and sizes" width="402" height="874"></div>
-        </div>
+        <p class="count" id="count" role="status">Five sample scans</p>
+        <ul role="list" class="hits" id="hits">
+          <li><h3>Lease Agreement</h3><p>Residential Lease Agreement. 24 Linden Court, Apt 3B. Term 12 months, commencing March 1, 2026. The Tenant agrees to pay monthly rent of $1,850, due on the first day of each calendar month. A late fee of $50 applies to payments received after the fifth day. The deposit will be returned within thirty days of the lease termination.</p></li>
+          <li><h3>Q1 Receipts</h3><p>Q1 Expense Receipts, January to March 2026. Northwind Supply, printer toner, $84.20. Rail &amp; Co., off-site travel, $112.00. The Coffee House, client meeting, $28.75. Park Garage, parking, downtown, $22.50. CloudDesk, software subscription, $49.00. Bindery Print, brochure proofs, $67.40. Total $363.85.</p></li>
+          <li><h3>Doctor’s Note, Apr 12</h3><p>Riverside Family Clinic, April 12, 2026. Provider Dr. A. Okafor, MD. The patient is advised to rest from work or strenuous activity for a period of three days, through April 15, 2026.</p></li>
+          <li><h3>Vehicle Registration</h3><p>Certificate of Registration. Plate 7KQR492. Expires December 31, 2026. Aral Vega 2.0, sedan, slate gray. Fees paid $96.00.</p></li>
+          <li><h3>Meeting Notes, Roadmap</h3><p>Roadmap Sync, May 28, 2026. Ship the iPad layout this cycle. Audit empty-state copy across the new split view. Confirm minimum supported iPad generation before submission.</p></li>
+        </ul>
       </div>
-    </header>
-
-    <h2>See it work</h2><div class="rule"></div>
-    <div class="demorow">
-      <figure class="demo-fig">
-        <div class="device"><img src="assets/demo/browse.gif" alt="Browsing the Paperix library and opening a scanned lease to read it" width="402" height="874" loading="lazy"></div>
-        <figcaption>Open a scan — it renders on warm paper, fully readable.</figcaption>
-      </figure>
-      <figure class="demo-fig">
-        <div class="device"><img src="assets/demo/search.gif" alt="Typing a query and seeing matches highlighted across every scan" width="402" height="874" loading="lazy"></div>
-        <figcaption>Type a word — <b>every matching scan, instantly.</b></figcaption>
-      </figure>
-      <figure class="demo-fig">
-        <div class="device"><img src="assets/demo/ai.gif" alt="On-device AI summarizing a document and extracting key points" width="402" height="874" loading="lazy"></div>
-        <figcaption>Summary and key points — <b>on the Neural Engine.</b></figcaption>
-      </figure>
-    </div>
-    <p class="gifnote">recorded on the iPhone&nbsp;17&nbsp;Pro simulator with seeded scans — capture itself uses the device camera</p>
-
-    <h2>What it does</h2><div class="rule"></div>
-    <div class="grid">
-      <div class="ve-card">
-        <h3>Edge-aware scanning</h3>
-        <p>Apple's Vision document camera — the engine Notes uses. Auto edge-detection, perspective correction, and adaptive per-page cleanup that lifts dim pages without crushing good ones. Import from Photos or Files too.</p>
+      <p class="demo-note" id="demo-note" hidden>This search runs inside this page, on made-up documents. Turn off your Wi-Fi and try again: it still works. Search in the app works on your device too.</p>
       </div>
-      <div class="ve-card">
-        <h3>On-device OCR</h3>
-        <p>Every scan is run through text recognition and the words are embedded as an invisible PDF layer — searchable here, and in any other reader.</p>
-      </div>
-      <div class="ve-card">
-        <h3>Full-text search</h3>
-        <p>Search across every scan, or inside one. By name or by content. Tap a result to jump to that page with the match highlighted.</p>
-      </div>
-      <div class="ve-card">
-        <span class="tag">AI</span>
-        <h3>Analyze with on-device AI</h3>
-        <p>Open any scan for an AI summary, key points, and a follow-up Q&amp;A — powered by Apple Intelligence on your iPhone's Neural Engine. It reads the fine print too: fee schedules, statement terms and small-type tables.</p>
-      </div>
-      <div class="ve-card">
-        <span class="tag">AI</span>
-        <h3>Ask across your library</h3>
-        <p>Ask a question in plain language and get an answer pulled from every scan, with tappable citations back to the source page. Ranked by meaning, not keywords.</p>
-      </div>
-      <div class="ve-card">
-        <h3>Page editor</h3>
-        <p>Reorder, rotate, or delete pages after the fact. Changes save back to the original PDF with the OCR layer intact.</p>
-      </div>
-      <div class="ve-card">
-        <h3>Swipe between documents</h3>
-        <p>While reading a scan, swipe left or right to move straight to the next or previous document in the same folder, following your sort order.</p>
-      </div>
-      <div class="ve-card">
-        <h3>Password-protected export</h3>
-        <p>Export a sensitive scan with PDFKit encryption. The recipient needs the password to open it; Paperix never stores or transmits it.</p>
-      </div>
-      <div class="ve-card">
-        <h3>Zero networking</h3>
-        <p>The binary has no code to phone home. Turn airplane mode on forever and Paperix works exactly the same. Not "encrypted in transit" — <em>no transit</em>.</p>
+      <div class="find-side">
+        <div class="screen"><img src="assets/screens/search.webp" alt="Search in Paperix: five scans contain “2026”, each with the matching line highlighted." width="760" height="1540" loading="lazy"></div>
       </div>
     </div>
+  </section>
 
-    <h2>Every screen, on device</h2><div class="rule"></div>
-    <div class="shotrow">
-      <figure class="shot-fig">
-        <div class="device"><img src="assets/shots/document.png" alt="A scanned lease open in Paperix, marked searchable" width="402" height="874" loading="lazy"></div>
-        <figcaption>Read &amp; act</figcaption>
-      </figure>
-      <figure class="shot-fig">
-        <div class="device"><img src="assets/shots/search.png" alt="Full-text search results with highlighted matches across five scans" width="402" height="874" loading="lazy"></div>
-        <figcaption>Search the contents</figcaption>
-      </figure>
-      <figure class="shot-fig">
-        <div class="device"><img src="assets/shots/analyze.png" alt="An on-device AI summary of a lease agreement" width="402" height="874" loading="lazy"></div>
-        <figcaption>Analyze with AI</figcaption>
-      </figure>
-      <figure class="shot-fig">
-        <div class="device"><img src="assets/shots/pages.png" alt="The page editor showing three pages to reorder, rotate, or delete" width="402" height="874" loading="lazy"></div>
-        <figcaption>Edit pages</figcaption>
-      </figure>
-      <figure class="shot-fig">
-        <div class="device"><img src="assets/shots/lock.png" alt="The password-protected export sheet" width="402" height="874" loading="lazy"></div>
-        <figcaption>Lock before sharing</figcaption>
-      </figure>
-      <figure class="shot-fig">
-        <div class="device"><img src="assets/shots/library-dark.png" alt="The Paperix library in dark mode" width="402" height="874" loading="lazy"></div>
-        <figcaption>Light &amp; dark</figcaption>
-      </figure>
+  <section class="folder mustard" aria-labelledby="ask">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-9l-5 4v-4H4z"/></svg></span>
+    <h2 id="ask"><span>Ask about the lease.</span> <span>See where it says so.</span></h2>
+    <p class="lede">Analyze sums up a scan and lists its key points. Ask Paperix answers from your whole library and links each answer to the page it came from.</p>
+
+    <div class="asks" id="asks">
+      <div class="paper lease">
+        <h3>Residential Lease Agreement</h3>
+        <p class="meta"><b>Property:</b> 24 Linden Court, Apt 3B. <b>Term:</b> 12 months. <b>Commencing:</b> March 1, 2026</p>
+        <h4>2. Rent</h4>
+        <p>The Tenant agrees to pay monthly rent of $1,850, due on the first day of each calendar month. <mark id="line-late">A late fee of $50 applies to payments received after the fifth day.</mark> Rent shall be paid by electronic transfer to the account designated by the Landlord.</p>
+        <h4>3. Security Deposit</h4>
+        <p>The Tenant has deposited $1,850 as security against damages beyond ordinary wear and tear. <mark id="line-deposit">The deposit will be returned within thirty days of the lease termination, less any lawful deductions itemized in writing.</mark></p>
+        <h4>4. Maintenance</h4>
+        <p>The Tenant shall keep the premises in clean and sanitary condition. <mark id="line-heating">The Landlord remains responsible for structural repairs, plumbing, heating, and electrical systems not caused by Tenant negligence.</mark></p>
+      </div>
+      <div>
+        <ul role="list" class="qa" id="qa">
+          <li data-line="line-late"><h3><span>What happens if I pay the rent late?</span></h3><div><p>A $50 late fee applies once the payment arrives after the fifth day of the month.</p><p>Source: Lease Agreement</p></div></li>
+          <li data-line="line-deposit"><h3><span>When do I get my deposit back?</span></h3><div><p>Within thirty days of the lease ending, less any lawful deductions itemized in writing.</p><p>Source: Lease Agreement</p></div></li>
+          <li data-line="line-heating"><h3><span>Who fixes the heating?</span></h3><div><p>The landlord, unless the tenant’s negligence caused the problem.</p><p>Source: Lease Agreement</p></div></li>
+        </ul>
+        <p class="note">Example answers, written for this page from a made-up lease. In the app, Apple’s on-device model writes them. It can make mistakes, which is why Ask Paperix links to its sources.</p>
+        <p class="note">AI features need Apple Intelligence: iPhone 15 Pro and later, or an iPad with an M-series or A17 Pro chip. Everything else works without it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="folder sky" aria-labelledby="leaves">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
+    <div class="head">
+      <h2 id="leaves">What leaves your phone is up to you.</h2>
+      <p class="lede">Nothing leaves your device unless you share, sync or open it. Each of those starts with you.</p>
     </div>
 
-    <h2>Why no SDKs?</h2><div class="rule"></div>
-    <p>
-      Most "free" scanner apps make money by sending your scans, your text, your
-      behavior, or your contacts somewhere. The business model is: you upload your
-      tax documents and someone downstream gets paid.
-    </p>
-    <p>
-      Paperix takes a different approach. It's free, it has no servers, and it
-      has no third-party SDKs — not analytics, not crash reporters, not
-      advertising IDs. The binary you install is the binary that runs. There is
-      no live wire back to anyone.
-    </p>
-    <div class="privacyband">
-      <span class="dot" aria-hidden="true"></span>
-      <p>
-        <strong>This is easy to claim and hard to prove — so prove it.</strong>
-        Run Paperix with Little Snitch or Lulu in alert mode. It will never
-        prompt, because it never tries to connect. The same goes for the AI:
-        every summary, key point, and answer is generated on the Neural Engine
-        and stamped <em>“on device — nothing was sent to a server.”</em>
-      </p>
+    <dl class="exits">
+      <div><dt>You share a scan</dt><dd>It goes where you send it, through the iOS share sheet. You can lock the copy with a password first.</dd></div>
+      <div><dt>You turn on iCloud sync</dt><dd>Your scans go to your own iCloud, so your other devices have them. Sync is off until you choose it, and no Paperix server is involved, because there isn’t one.</dd></div>
+      <div><dt>You open a link or address from a scan</dt><dd>The website or Apple Maps sees that request, as it would from any app. Paperix never opens one by itself.</dd></div>
+    </dl>
+
+    <div class="checks">
+      <h3>Don’t take our word for it.</h3>
+      <ol role="list">
+        <li><strong>Turn on airplane mode.</strong> Scan, search, sign and ask. It all keeps working, once Apple’s one-time downloads for the AI features have finished. Only iCloud, web links and maps have to wait.</li>
+        <li><strong>Read the privacy policy.</strong> It names what Paperix stores, where, and what stays behind when you delete something. <a class="go" href="privacy.html">Privacy policy</a></li>
+      </ol>
     </div>
+  </section>
 
-    <h2>Get Paperix</h2><div class="rule"></div>
-    <p>
-      Paperix is on the App Store — completely free, no subscription, no
-      accounts. It runs on iPhone and iPad, iOS&nbsp;26 or later. AI features
-      also need Apple Intelligence (iPhone&nbsp;15&nbsp;Pro and later, or an
-      M-series iPad).
-    </p>
-    <div class="cta-row">
-      <a class="appstore-badge" href="https://apps.apple.com/app/id6770402925" aria-label="Download Paperix on the App Store">
-        <svg class="apple-logo" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-        <span class="appstore-badge-text"><small>Download on the</small>App&nbsp;Store</span>
-      </a>
+  <section class="folder night" aria-labelledby="rest">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 1-4.5L16 4.5l3.5 3.5L8.5 19z"/></svg></span>
+    <h2 id="rest">It does the rest of the paperwork too.</h2>
+    <div class="rest">
+      <div>
+        <ul role="list" class="jobs">
+          <li>Scan cleanly<span>Finds the edges, straightens the page and corrects only what needs it.</span></li>
+          <li>Remove shadows<span>Enhance Pages cleans a saved scan and keeps your original until you decide.</span></li>
+          <li>Sign and fill in<span>Finger or Apple Pencil, typed text, today’s date in one tap.</span></li>
+          <li>Split, combine and reorder<span>Pull pages out into a new PDF, or merge several scans into one.</span></li>
+          <li>Act on what it finds<span>Save a contact, add a date to Calendar or copy a receipt total.</span></li>
+          <li>Take everything with you<span>Export your whole library as PDFs, with your folders kept.</span></li>
+        </ul>
+        <a class="go" href="features.html">See every feature</a>
+      </div>
+      <div class="pads">
+        <div class="screen wide"><img src="assets/screens/ipad-library.webp" alt="Paperix on iPad, with a sidebar beside the list of scans." width="1200" height="1566" loading="lazy"></div>
+        <div class="screen"><img src="assets/screens/document.webp" alt="A scanned lease open on iPhone, with Find, Share, Markup, Pages, Lock and Analyze in the toolbar." width="760" height="1540" loading="lazy"></div>
+      </div>
     </div>
-    <p class="mono banner-note">On an iPhone or iPad? A native install banner appears at the top of this page in Safari.</p>
-  </main>
+  </section>
 
-  <footer class="site">
-    <span><a href="features.html">Features</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></span>
-    <span>© 2026 Abhijit Bansal</span>
-  </footer>
+  <section class="folder red close" aria-labelledby="get">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span>
+    <img src="assets/app-icon-512.png" alt="" width="512" height="512" loading="lazy">
+    <div>
+    <h2 id="get">It costs nothing and asks for nothing.</h2>
+    <p class="lede">No subscription, no ads, no watermark, no account. For iPhone and iPad with iOS 26 or later.</p>
+    <a class="get" href="https://apps.apple.com/app/id6770402925">Get Paperix on the App Store</a>
+    </div>
+  </section>
 
-</div>
+</main>
+
+<footer class="foot">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="support.html">Support</a></li>
+  </ul>
+  <p>This site sets no cookies and loads no scripts, fonts or images from anyone else. The documents shown are made up.</p>
+  <p>© 2026 Abhijit Bansal. Apple, Apple Intelligence, Apple Pencil, iCloud, iPad and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+</footer>
 </body>
 </html>

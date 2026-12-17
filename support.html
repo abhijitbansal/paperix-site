@@ -3,192 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support — Paperix</title>
-  <meta name="description" content="Paperix support — FAQs and how to get in touch.">
-  <meta name="theme-color" content="#f4efe6">
+  <title>Support: Paperix</title>
+  <meta name="description" content="Answers to common questions about Paperix: scanning, search, on-device AI, editing, sharing and iCloud sync. Plus how to reach us.">
+  <meta name="theme-color" content="#0d2f33">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 
-  <!-- iOS Smart App Banner: native install banner shown only in Safari on iPhone/iPad. -->
+  <!-- Safari on iPhone and iPad shows its own install banner from this. -->
   <meta name="apple-itunes-app" content="app-id=6770402925">
-
   <link rel="canonical" href="https://abhijitbansal.github.io/paperix-site/support.html">
 
-  <!-- Open Graph / link unfurl — absolute URLs required for Teams/Slack/iMessage rich cards. -->
+  <!-- Link previews need absolute URLs and the image's real size. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paperix">
-  <meta property="og:title" content="Support — Paperix">
-  <meta property="og:description" content="FAQs for Paperix, the private on-device document scanner — scanning, searching, AI, editing, sharing, and how to get in touch.">
+  <meta property="og:title" content="Paperix support">
+  <meta property="og:description" content="Answers to common questions about Paperix: scanning, search, on-device AI, editing, sharing and iCloud sync. Plus how to reach us.">
   <meta property="og:url" content="https://abhijitbansal.github.io/paperix-site/support.html">
   <meta property="og:image" content="https://abhijitbansal.github.io/paperix-site/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Paperix — private, on-device document scanner for iPhone and iPad.">
+  <meta property="og:image:alt" content="A red filing folder that reads: Your papers are nobody else’s business. Paperix.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Support — Paperix">
+  <meta name="twitter:title" content="Paperix support">
+  <meta name="twitter:description" content="Answers to common questions about Paperix: scanning, search, on-device AI, editing, sharing and iCloud sync. Plus how to reach us.">
   <meta name="twitter:image" content="https://abhijitbansal.github.io/paperix-site/assets/og-image.png">
 
   <link rel="icon" type="image/png" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; form-action 'none'; base-uri 'self'">
 </head>
-<body>
-<div class="wrap">
+<body class="on-support">
+<a class="skip" href="#main">Skip to content</a>
 
-  <nav class="site">
-    <img src="assets/app-icon-64.png" alt="">
-    <span class="name">Paperix</span>
-    <a href="index.html">Home</a>
-    <a href="features.html">Features</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="support.html" aria-current="page">Support</a>
+<header class="top">
+  <nav aria-label="Site">
+    <a class="tab tab-home" href="index.html"><img src="assets/app-icon-128.png" alt="" width="128" height="128"><span class="brand">Paperix</span></a>
+    <a class="tab tab-features" href="features.html">Features</a>
+    <a class="tab tab-privacy" href="privacy.html">Privacy</a>
+    <a class="tab tab-support" href="support.html" aria-current="page">Support</a>
   </nav>
+</header>
 
-  <header class="page">
-    <div class="kicker">Paperix · support</div>
-    <h1>Support</h1>
-    <p class="lead">
-      Most things you might want to know are below. If yours isn't here, email
-      <a href="mailto:paperix.wjgf9@simplelogin.com">paperix.wjgf9@simplelogin.com</a>.
-    </p>
-  </header>
-
-  <main class="prose">
-
-    <h2>Getting started</h2><div class="rule"></div>
-    <h3>How do I scan a document?</h3>
-    <p>
-      Tap the <strong>+</strong> button (top right of the library). Frame each
-      page in the viewfinder — Paperix uses Apple's Vision document camera, which
-      auto-detects the edges of paper, corrects perspective, and removes shadows.
-      Tap the shutter for each page; tap <strong>Save</strong> when you're done.
-      Paperix combines the pages into one searchable PDF. You can also import
-      from Photos or Files.
-    </p>
-    <h3>Where are my scans stored?</h3>
-    <p>
-      In the <strong>Files</strong> app, under On My iPhone or On My iPad, then
-      Paperix, then Scans. If you turn on iCloud sync in Paperix, your library
-      is kept in your iCloud instead.
-    </p>
-
-    <h2>Searching</h2><div class="rule"></div>
-    <h3>Are the PDFs really searchable?</h3>
-    <p>
-      Yes. After each scan, Paperix runs on-device text recognition and embeds
-      the recognized text as an invisible layer in the PDF. You can search:
-    </p>
-    <ul>
-      <li>Across all scans, from the library's search bar</li>
-      <li>Inside a single scan, from <strong>Find</strong> in the bottom toolbar</li>
-      <li>In any other PDF reader — the text layer is standard PDF text</li>
-    </ul>
-    <h3>OCR missed some text. What can I do?</h3>
-    <p>
-      Apple's Vision text recognition is good, but not perfect on handwriting,
-      faint print, or unusual fonts. The image itself is preserved at full
-      resolution, so the document is still readable — only the searchable text
-      layer might miss some words.
-    </p>
-
-    <h2>On-device AI</h2><div class="rule"></div>
-    <h3>Where does the AI run?</h3>
-    <p>
-      Entirely on your device. Summaries, key points, the per-document Q&amp;A,
-      and "Ask Paperix" across your library all run on the Neural Engine using
-      Apple Intelligence. No document content, query, or answer is sent to a
-      server. AI features require Apple Intelligence (iPhone 15 Pro and later, or
-      an M-series iPad); on older devices they're hidden and the rest of Paperix
-      works the same.
-    </p>
-    <div class="callout">
-      Don't see the AI buttons? Your device may not support Apple Intelligence,
-      or it isn't enabled in <strong>Settings → Apple Intelligence &amp; Siri</strong>.
+<main id="main">
+  <section class="folder sky intro">
+    <h1>How can we help?</h1>
+    <p class="lede">Most answers are below. If yours isn’t, write to <a class="go" href="mailto:paperix.wjgf9@simplelogin.com">paperix.wjgf9@simplelogin.com</a>.</p>
+  </section>
+  <div class="file folder-sky"><div class="leaf">
+    <nav class="toc" aria-label="On this page"><ul><li><a href="#scanning">Scanning</a></li><li><a href="#searching">Searching</a></li><li><a href="#on-device-ai">On-device AI</a></li><li><a href="#editing-and-organizing">Editing and organizing</a></li><li><a href="#sharing">Sharing</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#contact">Contact</a></li><li><a href="#acknowledgements">Acknowledgements</a></li></ul></nav>
+    <div class="prose">
+      <h2 id="scanning">Scanning</h2>
+      <h3 id="how-do-i-scan-a-document">How do I scan a document?</h3>
+      <p>Tap the <strong>+</strong> button at the top right of your library. Hold your iPhone over the page. Paperix uses Apple’s document camera, which finds the edges and straightens the page. Take a photo of each page, then tap <strong>Save</strong>. Paperix puts the pages into one searchable PDF.</p>
+      <p>To bring in something you already have, open the <strong>Import</strong> menu and choose Photos or Files.</p>
+      <h3 id="a-scan-came-out-blurry-or-crooked">A scan came out blurry or crooked</h3>
+      <ul>
+        <li>Use even light, without a strong shadow from above.</li>
+        <li>Let the page fill most of the viewfinder.</li>
+        <li>Hold the phone straight above the page.</li>
+        <li>Put the paper on a surface that contrasts with it.</li>
+      </ul>
+      <p>If shadows remain, open the scan, tap <strong>⋯</strong>, then <strong>Enhance Pages</strong>.</p>
+      <h3 id="the-scan-button-is-grayed-out">The scan button is grayed out</h3>
+      <p>The button is off when the device does not support Apple’s document scanner, and for a moment while Paperix saves a scan. If the camera view is black, check that Paperix may use the camera, in <strong>Settings → Paperix</strong>.</p>
+      <h3 id="where-are-my-scans-stored">Where are my scans stored?</h3>
+      <p>In the Files app, under On My iPhone or On My iPad, then Paperix, then Scans. If you turn on iCloud sync in Paperix, your library is kept in your iCloud instead.</p>
+      <h2 id="searching">Searching</h2>
+      <h3 id="are-the-pdfs-really-searchable">Are the PDFs really searchable?</h3>
+      <p>Yes. After each scan, Paperix recognizes the text on your device and adds it to the PDF as an invisible layer. You can search:</p>
+      <ul>
+        <li>every scan, from the search bar in your library</li>
+        <li>one scan, with <strong>Find</strong> in the bottom toolbar</li>
+        <li>in any other PDF reader, because the layer is standard PDF text</li>
+      </ul>
+      <h3 id="some-words-are-missing-from-search">Some words are missing from search</h3>
+      <p>Text recognition can miss handwriting, faint print and unusual fonts. The page image is not affected, so you can still read the document. Only search is missing those words.</p>
+      <h2 id="on-device-ai">On-device AI</h2>
+      <h3 id="where-does-the-ai-run">Where does the AI run?</h3>
+      <p>Entirely on your device, with Apple Intelligence. That covers summaries, key points, questions about one scan and Ask Paperix. No document, question or answer is sent to a server.</p>
+      <h3 id="why-don-t-i-see-the-ai-buttons">Why don’t I see the AI buttons?</h3>
+      <p>They need Apple Intelligence: iPhone 15 Pro and later, or an iPad with an M-series or A17 Pro chip. Check that it is turned on in <strong>Settings → Apple Intelligence &amp; Siri</strong>. On other devices the AI features are hidden, and the rest of Paperix works the same.</p>
+      <h3 id="can-i-trust-the-answers">Can I trust the answers?</h3>
+      <p>Check anything important. The model can make mistakes. Ask Paperix links its answers to the pages they came from, so you can read the original. It does not add up amounts across scans.</p>
+      <h2 id="editing-and-organizing">Editing and organizing</h2>
+      <h3 id="how-do-i-edit-pages-after-scanning">How do I edit pages after scanning?</h3>
+      <p>Open a scan and tap <strong>Pages</strong> in the bottom toolbar. Drag to reorder, or select pages to rotate or delete them. Tap <strong>Save</strong> to write the changes to the PDF. The text stays searchable.</p>
+      <h3 id="how-do-i-rename-a-scan-or-a-folder">How do I rename a scan or a folder?</h3>
+      <p>Open the scan, tap <strong>⋯</strong>, then <strong>Rename</strong>. To rename a folder, touch and hold it in the list.</p>
+      <h3 id="how-do-i-get-a-deleted-scan-back">How do I get a deleted scan back?</h3>
+      <p>Tap <strong>Undo</strong> right after you delete it. Within 30 days, you can also tap <strong>⋯</strong> in your library, then <strong>Recently Deleted</strong>, and swipe the scan right to restore it.</p>
+      <h2 id="sharing">Sharing</h2>
+      <h3 id="how-do-i-export-a-password-protected-pdf">How do I export a password-protected PDF?</h3>
+      <p>Open a scan, tap <strong>Lock</strong> in the bottom toolbar (it makes a password-protected copy). Enter the password twice, then share the copy. The scan in Paperix stays unprotected.</p>
+      <p><strong>Nobody can recover that password.</strong> Paperix does not store it or send it anywhere, so keep it somewhere safe, such as a password manager.</p>
+      <h2 id="privacy">Privacy</h2>
+      <h3 id="are-my-scans-private">Are my scans private?</h3>
+      <p>Yes. Paperix has no networking code of its own: the app uploads nothing, collects no analytics and bundles no third-party SDKs. Your scans stay on this device unless you share them, or you turn on iCloud sync, which is off until you choose it and keeps your library in your own iCloud through Apple.</p>
+      <p>The <a href="privacy.html">privacy policy</a> has the full details.</p>
+      <h3 id="are-there-ads-or-trackers">Are there ads or trackers?</h3>
+      <p>No. Paperix has no third-party SDKs and does not use advertising identifiers.</p>
+      <h2 id="contact">Contact</h2>
+      <p>Write to <a href="mailto:paperix.wjgf9@simplelogin.com">paperix.wjgf9@simplelogin.com</a> and include:</p>
+      <ul>
+        <li>your iOS version</li>
+        <li>your device model, such as iPhone 15 Pro</li>
+        <li>what you were doing when the problem happened</li>
+      </ul>
+      <p>You can also use <strong>Report a problem</strong> in About. It fills in the technical details for you.</p>
+      <h2 id="acknowledgements">Acknowledgements</h2>
+      <p>Paperix is built on Apple’s own frameworks: VisionKit, Vision, PDFKit, SwiftUI, Foundation Models and Natural Language. It uses no third-party libraries.</p>
+      <p>Enhance Pages uses a model converted from <a href="https://github.com/ZZZHANG-jx/DocRes">DocRes</a> (MIT license), built into the app and run on your device. Its license is in Paperix under About, then Acknowledgements.</p>
     </div>
+  </div></div>
+</main>
 
-    <h2>Editing</h2><div class="rule"></div>
-    <h3>How do I edit pages after scanning?</h3>
-    <p>
-      Open a scan, tap <strong>Pages</strong> in the bottom toolbar.
-      Reorder by dragging, rotate individual pages, and delete pages. Tap
-      <strong>Save</strong> to write changes back to the PDF — the OCR layer is
-      preserved.
-    </p>
-    <h3>How do I rename a scan or a folder?</h3>
-    <p>
-      Open the scan, tap <strong>⋯</strong>, then <strong>Rename</strong>. To
-      rename a folder, touch and hold it in the list.
-    </p>
-
-    <h2>Sharing</h2><div class="rule"></div>
-    <h3>How do I export a password-protected PDF?</h3>
-    <p>
-      Open a scan, tap <strong>Lock</strong> in the bottom toolbar (it makes a
-      password-protected copy). Enter and confirm a password, then share the protected
-      file via the system share sheet. The original (unprotected) scan stays in
-      Paperix; only the exported copy is password-protected.
-    </p>
-    <div class="callout">
-      Passwords aren't recoverable. Paperix never stores or transmits them —
-      store yours somewhere safe, a password manager ideally.
-    </div>
-
-    <h2>Privacy</h2><div class="rule"></div>
-    <h3>Are my scans private?</h3>
-    <p>
-      Yes. Paperix has no networking code of its own: the app uploads nothing,
-      collects no analytics and bundles no third-party SDKs. Your scans stay on
-      this device unless you share them, or you turn on iCloud sync, which is
-      off until you choose it and keeps your library in your own iCloud through
-      Apple. See the <a href="privacy.html">privacy policy</a> for the full
-      details.
-    </p>
-    <h3>Are there ads or trackers?</h3>
-    <p>No third-party SDKs of any kind. No advertising IDs are accessed.</p>
-
-    <h2>Troubleshooting</h2><div class="rule"></div>
-    <h3>The scan button is greyed out</h3>
-    <p>
-      The scanner is disabled if your device doesn't have a camera or doesn't
-      support the Vision document scanner (a small number of older iPads). Check
-      that camera access for Paperix is enabled in
-      <strong>Settings → Paperix</strong>.
-    </p>
-    <h3>A scan came out blurry or misaligned</h3>
-    <p>The Vision document camera works best with:</p>
-    <ul>
-      <li>Even lighting (no harsh shadows from above)</li>
-      <li>Dark text on a light background</li>
-      <li>The document filling most of the viewfinder</li>
-      <li>Holding the phone roughly perpendicular to the page</li>
-    </ul>
-    <p>You can also tap to focus during scanning.</p>
-
-    <h2>Contact</h2><div class="rule"></div>
-    <p><a href="mailto:paperix.wjgf9@simplelogin.com">paperix.wjgf9@simplelogin.com</a></p>
-    <p>Please include:</p>
-    <ul>
-      <li>iOS version</li>
-      <li>Device model (iPhone 15 Pro, iPad Air M2, etc.)</li>
-      <li>What you were doing when the issue happened</li>
-    </ul>
-
-    <h2>Acknowledgements</h2><div class="rule"></div>
-    <p>
-      Paperix is built on Apple's own frameworks — VisionKit, Vision, PDFKit,
-      SwiftUI, Foundation Models, and Natural Language. No third-party libraries.
-      Enhance Pages uses a model converted from
-      <a href="https://github.com/ZZZHANG-jx/DocRes">DocRes</a> (MIT licence),
-      built into the app and run on your device; its licence is in Paperix
-      under About, then Acknowledgements.
-    </p>
-  </main>
-
-  <footer class="site">
-    <span><a href="index.html">Home</a> · <a href="features.html">Features</a> · <a href="privacy.html">Privacy</a></span>
-    <span>© 2026 Abhijit Bansal</span>
-  </footer>
-
-</div>
+<footer class="foot">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="support.html">Support</a></li>
+  </ul>
+  <p>This site sets no cookies and loads no scripts, fonts or images from anyone else. The documents shown are made up.</p>
+  <p>© 2026 Abhijit Bansal. Apple, Apple Intelligence, Apple Pencil, iCloud, iPad and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+</footer>
 </body>
 </html>

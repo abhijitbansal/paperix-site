@@ -3,173 +3,170 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Features — Paperix</title>
-  <meta name="description" content="Every Paperix feature: edge-aware scanning, on-device OCR and search, Apple Intelligence summaries and Ask-across-your-library, page editing, markup, password export, smart actions — all on your iPhone and iPad, nothing sent to a server.">
-  <meta name="theme-color" content="#f4efe6">
+  <title>Features: Paperix</title>
+  <meta name="description" content="What Paperix does: scan, search, ask, sign, organize and export. It all runs on your iPhone or iPad.">
+  <meta name="theme-color" content="#0d2f33">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 
-  <!-- iOS Smart App Banner: native install banner shown only in Safari on iPhone/iPad. -->
+  <!-- Safari on iPhone and iPad shows its own install banner from this. -->
   <meta name="apple-itunes-app" content="app-id=6770402925">
-
   <link rel="canonical" href="https://abhijitbansal.github.io/paperix-site/features.html">
 
-  <!-- Open Graph / link unfurl — absolute URLs required for Teams/Slack/iMessage rich cards. -->
+  <!-- Link previews need absolute URLs and the image's real size. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paperix">
-  <meta property="og:title" content="Paperix — every feature, all on device">
-  <meta property="og:description" content="Edge-aware scanning, on-device OCR and search, Apple Intelligence summaries and Ask-across-your-library, page editing, markup, password export — all on your iPhone and iPad. Nothing leaves your device unless you share, sync or open it.">
+  <meta property="og:title" content="What Paperix does with your papers">
+  <meta property="og:description" content="What Paperix does: scan, search, ask, sign, organize and export. It all runs on your iPhone or iPad.">
   <meta property="og:url" content="https://abhijitbansal.github.io/paperix-site/features.html">
   <meta property="og:image" content="https://abhijitbansal.github.io/paperix-site/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Paperix — private, on-device document scanner for iPhone and iPad.">
+  <meta property="og:image:alt" content="A red filing folder that reads: Your papers are nobody else’s business. Paperix.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Paperix — every feature, all on device">
+  <meta name="twitter:title" content="What Paperix does with your papers">
+  <meta name="twitter:description" content="What Paperix does: scan, search, ask, sign, organize and export. It all runs on your iPhone or iPad.">
   <meta name="twitter:image" content="https://abhijitbansal.github.io/paperix-site/assets/og-image.png">
 
   <link rel="icon" type="image/png" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; form-action 'none'; base-uri 'self'">
 </head>
-<body>
-<div class="wrap">
+<body class="on-features">
+<a class="skip" href="#main">Skip to content</a>
 
-  <nav class="site">
-    <img src="assets/app-icon-64.png" alt="">
-    <span class="name">Paperix</span>
-    <a href="index.html">Home</a>
-    <a href="features.html" aria-current="page">Features</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="support.html">Support</a>
+<header class="top">
+  <nav aria-label="Site">
+    <a class="tab tab-home" href="index.html"><img src="assets/app-icon-128.png" alt="" width="128" height="128"><span class="brand">Paperix</span></a>
+    <a class="tab tab-features" href="features.html" aria-current="page">Features</a>
+    <a class="tab tab-privacy" href="privacy.html">Privacy</a>
+    <a class="tab tab-support" href="support.html">Support</a>
   </nav>
+</header>
 
-  <header class="page">
-    <div class="kicker">Paperix · features</div>
-    <h1>Everything a scan can be,<br><em>and nothing it shouldn't</em>.</h1>
-    <p class="lead">
-      Scan, search, read, edit, summarize, and ask — <b>every step on your
-      device.</b> The AI is Apple Intelligence on the Neural Engine; the search
-      index is local. Nothing leaves your device unless you share, sync or open
-      it; iCloud sync is optional and goes through your own Apple account.
-    </p>
-  </header>
+<main id="main">
+  <section class="folder petrol intro has-fan">
+    <div class="intro-row">
+      <div class="intro-copy">
+        <h1>What it does with a piece of paper.</h1>
+        <p class="lede">Scan it, find it, ask about it, sign it and send it on. All of it is free, and all of it runs on your device.</p>
+      </div>
+      <div class="fan"><div class="screen"><img src="assets/screens/document.webp" alt="A scanned lease open in Paperix." width="760" height="1540"></div><div class="screen"><img src="assets/screens/library.webp" alt="The Paperix library: five scans, each with its name, date and size." width="760" height="1540"></div><div class="screen"><img src="assets/screens/search.webp" alt="Search results for “2026”, with the matching line of each scan highlighted." width="760" height="1540"></div></div>
+    </div>
+  </section>
+  <div class="file folder-petrol"><div class="leaf">
+    <nav class="toc" aria-label="On this page"><ul><li><a href="#scan">Scan</a></li><li><a href="#search">Search</a></li><li><a href="#ai">Ask and understand</a></li><li><a href="#edit">Edit and sign</a></li><li><a href="#organize">Organize</a></li><li><a href="#share">Share and export</a></li><li><a href="#act">Act on a scan</a></li><li><a href="#private">Privacy and system</a></li></ul></nav>
+    <div>
+    <section class="group" aria-labelledby="scan">
+      <h2 id="scan">Scan</h2>
+      <p>Point the camera at the paper. Paperix does the squaring up.</p>
+      <dl>
+        <div><dt>One-tap scan</dt><dd>Finds the edges, corrects the angle and lets you review each page before it is saved. Several pages become one PDF.</dd><dd>Tap +</dd></div>
+        <div><dt>Cleanup that measures first</dt><dd>Lifts dim pages, softens shadows and neutralizes tinted paper. A page that is already good is left alone, and faded pencil and receipts keep their detail.</dd><dd>Automatic on every scan</dd></div>
+        <div><dt>Black &amp; white</dt><dd>High contrast for receipts, faint print and signed papers.</dd><dd>About › Scanning › Black &amp; white scans</dd></div>
+        <div><dt>Import from Photos</dt><dd>Bring in up to 20 photos at once. Each one is cropped and straightened like a fresh scan.</dd><dd>Import menu › Import from Photos</dd></div>
+        <div><dt>Import from Files</dt><dd>PDFs come in as they are. One without text gets an invisible text layer, and its pages are not changed.</dd><dd>Import menu › Import from Files</dd></div>
+        <div><dt>Save from other apps</dt><dd>Share PDFs or images to Paperix from any app. They join your library the next time you open it.</dd><dd>Share › Paperix or Save to Paperix</dd></div>
+        <div><dt>Names that make sense</dt><dd>Suggests a name from the largest text on the first page, so a scan lands as “Lease Agreement” and not as a timestamp.</dd><dd>About › Scanning › Auto-name from content</dd></div>
+      </dl>
+    </section>
+    <section class="group" aria-labelledby="search">
+      <h2 id="search">Search</h2>
+      <p>Text recognition runs on your device, on every scan.</p>
+      <dl>
+        <div><dt>Searchable PDFs</dt><dd>Recognized words go into the PDF as an invisible layer, so you can search it here and in any other PDF reader.</dd><dd>Automatic when you save</dd></div>
+        <div><dt>Search everything</dt><dd>Matches names and contents across every scan. Words can be apart and in any order. Tap a result to open the page with the match highlighted.</dd><dd>Search documents, at the bottom of the screen on iPhone or the top right on iPad</dd></div>
+        <div><dt>Search one document</dt><dd>Find a word in the scan you have open, and press Return for the next match.</dd><dd>Find, in the bottom toolbar</dd></div>
+        <div><dt>Catch up older PDFs</dt><dd>Make PDFs without text searchable in one tap. Protected, signed and very large PDFs are left as they are.</dd><dd>More menu › Make scans searchable</dd></div>
+      </dl>
+    </section>
+    <section class="group" aria-labelledby="ai">
+      <h2 id="ai">Ask and understand</h2>
+      <p>Runs on your device with Apple Intelligence. On devices without it, the rest of Paperix works the same.</p>
+      <dl>
+        <div><dt>Analyze a document</dt><dd>A summary, key points and answers to your questions about one scan. For a long document, it says which pages it read.</dd><dd>Analyze, in the bottom toolbar</dd></div>
+        <div><dt>Ask Paperix</dt><dd>Ask your whole library in plain language. Answers link to the page they came from. It does not add up amounts across scans, and it says so when you ask for a total.</dd><dd>The sparkles button above your scans</dd></div>
+        <div><dt>Search by meaning</dt><dd>Ask Paperix matches what you mean as well as the words you used. Its index stays on your device.</dd><dd>Part of Ask Paperix</dd></div>
+        <div><dt>Reads the fine print</dt><dd>Fee schedules, statement terms and small-type tables, with each amount kept on its own row.</dd><dd>Automatic</dd></div>
+        <div><dt>Your own instructions</dt><dd>Change the prompts behind summaries, key points and Ask Paperix, and reset them whenever you like.</dd><dd>About › AI settings › Prompts</dd></div>
+      </dl>
+    </section>
+    <section class="group" aria-labelledby="edit">
+      <h2 id="edit">Edit and sign</h2>
+      <p>Fix the paper without going back to it.</p>
+      <dl>
+        <div><dt>Edit pages</dt><dd>Drag to reorder. Rotate, delete, export or split single pages.</dd><dd>Pages, in the bottom toolbar</dd></div>
+        <div><dt>Enhance Pages</dt><dd>An on-device model removes shadows and uneven lighting. Switch between Original and Enhanced, and keep the one you prefer.</dd><dd>More menu in a scan › Enhance Pages</dd></div>
+        <div><dt>Mark up and sign</dt><dd>Pen and eraser in five ink colors, with zoom for tight signature lines. Search still works afterwards.</dd><dd>Markup, in the bottom toolbar</dd></div>
+        <div><dt>Type on a page</dt><dd>Put text anywhere on the page. Add today’s date or your saved name in one tap.</dd><dd>Markup › Text</dd></div>
+        <div><dt>Change the look later</dt><dd>Apply Color, Black &amp; White or Maximum Punch to a scan you already saved.</dd><dd>Pages › select pages › Filter</dd></div>
+        <div><dt>Split and export pages</dt><dd>Move pages into a new document, or share only the ones you pick.</dd><dd>Pages › select pages › Split or Export</dd></div>
+      </dl>
+    </section>
+    <section class="group" aria-labelledby="organize">
+      <h2 id="organize">Organize</h2>
+      <p>As tidy as you want it to be.</p>
+      <dl>
+        <div><dt>Folders</dt><dd>Group scans by project or topic. Scan from inside a folder and the scan stays there.</dd><dd>More menu › New Folder</dd></div>
+        <div><dt>Move and select</dt><dd>Touch and hold a scan to send it to a folder. Select several to move, share, combine or delete them together.</dd><dd>Touch and hold, or More menu, Select</dd></div>
+        <div><dt>Combine documents</dt><dd>Merge scans into one new PDF and choose the pages from each. The originals stay as they are.</dd><dd>Select two or more scans › Combine</dd></div>
+        <div><dt>Swipe between documents</dt><dd>Swipe left or right while reading to open the next or previous scan in the folder.</dd><dd>Open a scan and swipe</dd></div>
+        <div><dt>Recently Deleted</dt><dd>Undo right after you delete, or restore within 30 days. A restored scan goes back to its folder.</dd><dd>More menu › Recently Deleted</dd></div>
+      </dl>
+    </section>
+    <section class="group" aria-labelledby="share">
+      <h2 id="share">Share and export</h2>
+      <p>Your documents are ordinary PDFs. Take them anywhere.</p>
+      <dl>
+        <div><dt>Password-protected copies</dt><dd>Share a locked PDF and keep the original as it is. Paperix does not store the password and cannot recover it.</dd><dd>Lock, in the bottom toolbar</dd></div>
+        <div><dt>Export your library</dt><dd>Everything, one folder or a selection, with your folders kept. Save to Files or make one ZIP.</dd><dd>More menu › Export Library or Export Folder</dd></div>
+        <div><dt>Export to Photos</dt><dd>Saves pages as images, with one album for each folder. It can keep Photos up to date as you scan.</dd><dd>About › Keep Photos in sync</dd></div>
+        <div><dt>Print and copy</dt><dd>AirPrint a scan, or copy its recognized text.</dd><dd>More menu in a scan › Print or Copy Text</dd></div>
+      </dl>
+    </section>
+    <section class="group" aria-labelledby="act">
+      <h2 id="act">Act on a scan</h2>
+      <p>Paperix spots what a page is asking you to do.</p>
+      <dl>
+        <div><dt>Smart actions</dt><dd>Contacts, appointments, addresses, links and totals are picked out after a scan. Save them, open them or copy them.</dd><dd>The banner above your scans</dd></div>
+        <div><dt>Receipt totals</dt><dd>Looks for the grand total, not the subtotal or the tax. If none is labeled, it takes the largest amount. One tap copies it.</dd><dd>Scan a receipt › Copy total</dd></div>
+        <div><dt>Check an older scan</dt><dd>Run the same search for actions on any scan you already have.</dd><dd>More menu in a scan › Evaluate</dd></div>
+      </dl>
+    </section>
+    <section class="group" aria-labelledby="private">
+      <h2 id="private">Privacy and system</h2>
+      <p>Nothing leaves your device unless you share, sync or open it.</p>
+      <dl>
+        <div><dt>No networking code</dt><dd>No third-party SDKs, analytics or tracking. <a href="privacy.html">Read the privacy policy</a></dd><dd>Always</dd></div>
+        <div><dt>Face ID lock</dt><dd>Ask for Face ID or your passcode each time you return. It locks the app; your scans stay visible in the Files app.</dd><dd>About › Privacy › Require Face ID / Passcode</dd></div>
+        <div><dt>iCloud sync</dt><dd>Off until you choose it. Scans sync through your own iCloud. Recognized text, summaries and the search index stay on each device.</dd><dd>About › iCloud › Sync with iCloud</dd></div>
+        <div><dt>iPhone and iPad</dt><dd>One app for both, with folders in a sidebar on iPad.</dd><dd>iOS 26 or later</dd></div>
+        <div><dt>Siri, widget and share sheet</dt><dd>Start a scan with Siri or the Quick Scan widget. Pull the text out of up to 20 images from any app’s share sheet.</dd><dd>Shortcuts, widgets, Share</dd></div>
+      </dl>
+    </section>
+    </div>
+  </div></div>
+  <section class="folder red close" aria-labelledby="get">
+    <img src="assets/app-icon-512.png" alt="" width="512" height="512" loading="lazy">
+    <div>
+    <h2 id="get">All of it, free.</h2>
+    <p class="lede">No account to make and no subscription to cancel. For iPhone and iPad with iOS 26 or later.</p>
+    <a class="get" href="https://apps.apple.com/app/id6770402925">Get Paperix on the App Store</a>
+    </div>
+  </section>
+</main>
 
-  <div class="shotrow">
-    <figure class="shot-fig">
-      <div class="device"><img src="assets/shots/analyze.png" alt="An on-device AI summary of a lease agreement" width="402" height="874" loading="lazy"></div>
-      <figcaption>Summary</figcaption>
-    </figure>
-    <figure class="shot-fig">
-      <div class="device"><img src="assets/shots/keypoints.png" alt="AI-extracted key points: property, term, monthly rent, deposit" width="402" height="874" loading="lazy"></div>
-      <figcaption>Key points</figcaption>
-    </figure>
-    <figure class="shot-fig">
-      <div class="device"><img src="assets/shots/ask.png" alt="Ask Paperix — ask a question about your whole library" width="402" height="874" loading="lazy"></div>
-      <figcaption>Ask your library</figcaption>
-    </figure>
-    <figure class="shot-fig">
-      <div class="device"><img src="assets/shots/document-dark.png" alt="A scanned document open in dark mode" width="402" height="874" loading="lazy"></div>
-      <figcaption>Light &amp; dark</figcaption>
-    </figure>
-  </div>
-  <p class="gifnote">screens captured on the iPhone&nbsp;17&nbsp;Pro simulator with seeded scans</p>
-
-  <h2>Scanning</h2><div class="rule"></div>
-  <div class="grid">
-    <div class="ve-card"><h3>One-tap scan</h3><p>The <b>+</b> button opens the document camera directly. Multi-page scans combine into one PDF.</p></div>
-    <div class="ve-card"><h3>Adaptive scan cleanup</h3><p>Every page is measured after edge detection, then corrected only where it needs it — dim pages get lifted, tinted paper is neutralized, uneven shadows soften. Contrast is anchored on each page's own black point, so nothing gets crushed. Runs before OCR too.</p></div>
-    <div class="ve-card"><h3>Black &amp; white mode</h3><p>High-contrast output for receipts, faint print, and signed documents.</p></div>
-    <div class="ve-card"><h3>Import from Photos</h3><p>Pull up to 20 existing photos — each gets edge-detect, perspective correction, and OCR, just like a fresh scan.</p></div>
-    <div class="ve-card"><h3>Import from Files</h3><p>Pull PDFs or images from Files, iCloud Drive, Dropbox. PDFs come in as-is; images get auto-cropped and OCR'd.</p></div>
-    <div class="ve-card"><h3>Auto-name from content</h3><p>Suggests a filename from the largest text on the first page, so a new scan lands as "Lease Agreement", not a timestamp.</p></div>
-  </div>
-
-  <h2>OCR &amp; search</h2><div class="rule"></div>
-  <div class="grid">
-    <div class="ve-card"><h3>On-device OCR</h3><p>Every new scan gets text recognition, embedded as an invisible PDF layer so it's searchable everywhere.</p></div>
-    <div class="ve-card"><h3>Searchable old scans</h3><p>One-tap OCR backfill for PDFs created before OCR existed, or imported without a text layer.</p></div>
-    <div class="ve-card"><h3>Full-text search</h3><p>Find any word across every scan — name <b>and</b> contents. Tap a result to jump to the matched page with the text highlighted.</p></div>
-    <div class="ve-card"><h3>In-document search</h3><p>Find a word inside one open document; press Return to jump to the next match.</p></div>
-  </div>
-
-  <h2>On-device AI — Apple Intelligence</h2><div class="rule"></div>
-  <div class="grid">
-    <div class="ve-card"><span class="tag">AI</span><h3>Analyze a document</h3><p>An AI summary, key points, and a follow-up Q&amp;A about any scan. Reads a column-preserving rendering of the page so receipts and forms don't scramble. Long-press to copy.</p></div>
-    <div class="ve-card"><span class="tag">AI</span><h3>Ask Paperix</h3><p>Ask in plain language and get an answer pulled from your whole library, with tappable citations back to the source page.</p></div>
-    <div class="ve-card"><span class="tag">AI</span><h3>Reads the fine print</h3><p>Analyze, Ask Paperix and search read small print — fee schedules, statement terms, policy wording — and keep each table amount on its own row. Text in other languages and scripts, such as Chinese, is read too.</p></div>
-    <div class="ve-card"><span class="tag">AI</span><h3>Semantic search</h3><p>An on-device embedding index matches by <em>meaning</em>, not just keyword overlap — built incrementally and persisted, so unchanged docs aren't re-processed.</p></div>
-    <div class="ve-card"><h3>Editable AI prompts</h3><p>Customize the system and user prompts for Summary, Key Points, and Ask. A CUSTOM badge shows when you've diverged; reset one or all.</p></div>
-    <div class="ve-card"><h3>Hidden when unavailable</h3><p>On devices without Apple Intelligence the AI surfaces hide cleanly with a one-time card. Everything else works the same.</p></div>
-  </div>
-
-  <h2>Edit</h2><div class="rule"></div>
-  <div class="grid">
-    <div class="ve-card"><h3>Edit pages</h3><p>Reorder by dragging, rotate, and delete individual pages. Saves back to the original PDF with the OCR layer intact.</p></div>
-    <div class="ve-card"><h3>Export pages</h3><p>Share just the selected pages as a standalone PDF — rotations included, original untouched.</p></div>
-    <div class="ve-card"><h3>Split a document</h3><p>Move selected pages out into a new, independent document; the original keeps the rest. Repeat to break one scan into as many as you need.</p></div>
-    <div class="ve-card"><h3>Markup &amp; sign</h3><p>Pen, eraser, undo, redo, clear — real ink colors and pinch-to-zoom for tight signatures. Re-runs OCR after save so search still works.</p></div>
-    <div class="ve-card"><h3>Type on a page</h3><p>Drop a text box anywhere, resize, pick a size and anchor. One-tap presets insert today's date or your saved name for forms.</p></div>
-    <div class="ve-card"><h3>Enhance pages</h3><p>An on-device model removes shadows and uneven lighting from a saved scan. Your original stays as it is until you decide: an Original / Enhanced switch under the page flips between them, and you can keep the enhanced pages or discard them.</p></div>
-    <div class="ve-card"><h3>Reprocess saved scans</h3><p>Re-apply Color, Black &amp; White, or Maximum Punch to a scan you already saved — no need to rescan.</p></div>
-  </div>
-
-  <h2>Organize</h2><div class="rule"></div>
-  <div class="grid">
-    <div class="ve-card"><h3>Folders</h3><p>Group scans by project or topic. Scanning from inside a folder drops the new scan there.</p></div>
-    <div class="ve-card"><h3>Swipe between documents</h3><p>While viewing a scan, swipe left or right to jump to the next or previous document in the same folder, following your sort order.</p></div>
-    <div class="ve-card"><h3>Combine documents</h3><p>Merge two or more scans into one new PDF, picking exactly which pages from each source to include. Sources stay intact.</p></div>
-    <div class="ve-card"><h3>Move &amp; bulk select</h3><p>Move one or many scans between folders or back to the root; multi-select to delete, share, combine, or move at once.</p></div>
-    <div class="ve-card"><h3>Sort &amp; rename</h3><p>Newest, oldest, or name A→Z / Z→A. Rename a scan from its ⋯ menu.</p></div>
-    <div class="ve-card"><h3>Recently Deleted</h3><p>Soft delete with a 30-day restore window, also with iCloud sync on, then automatic permanent purge. Undo right after a delete, and swipe a row to restore it or delete it now.</p></div>
-  </div>
-
-  <h2>Share &amp; export</h2><div class="rule"></div>
-  <div class="grid">
-    <div class="ve-card"><h3>Share anywhere</h3><p>The standard iOS share sheet — Mail, Messages, AirDrop, Files, anywhere.</p></div>
-    <div class="ve-card"><h3>Password-protected export</h3><p>Encrypt a single doc with a password before sharing. Paperix never stores or transmits it — and it can't recover it.</p></div>
-    <div class="ve-card"><h3>Print</h3><p>AirPrint to any compatible printer on your network.</p></div>
-    <div class="ve-card"><h3>Copy text</h3><p>Pull the OCR'd text to the clipboard for pasting elsewhere.</p></div>
-  </div>
-
-  <h2>Smart actions</h2><div class="rule"></div>
-  <div class="grid">
-    <div class="ve-card"><h3>Smart actions banner</h3><p>After a scan, Paperix surfaces follow-ups found in the text — contacts, dates, addresses, links, receipt totals — to add to Contacts/Calendar, open in Maps/Safari, or copy. On-device; quiet when there's nothing.</p></div>
-    <div class="ve-card"><h3>Receipt totals</h3><p>Scan a receipt and Paperix reads the labeled grand total (skipping subtotal and tax). One tap copies the amount and currency.</p></div>
-    <div class="ve-card"><h3>Evaluate any scan</h3><p>Run the same detection on an older scan or imported PDF, with an explicit "nothing found" state when there's no follow-up.</p></div>
-  </div>
-
-  <h2>Privacy &amp; platform</h2><div class="rule"></div>
-  <div class="grid">
-    <div class="ve-card"><h3>Zero network</h3><p>No SDKs, no analytics, no telemetry — the app has no networking code of its own and never phones home. Verifiable with Little Snitch or Lulu.</p></div>
-    <div class="ve-card"><h3>Face ID / passcode lock</h3><p>Re-authenticate every time you reopen Paperix. Opt-in.</p></div>
-    <div class="ve-card"><h3>iCloud sync — opt-in</h3><p>Off by default. Turn it on and scans sync through your own Apple iCloud — no Paperix account, no third-party server. The search index stays local per device.</p></div>
-    <div class="ve-card"><h3>iPhone, iPad &amp; system</h3><p>Universal app with an adaptive iPad layout, plus a Siri Shortcut, a Quick&nbsp;Scan widget, and the <code>paperix://scan</code> URL scheme.</p></div>
-  </div>
-
-  <div class="privacyband">
-    <span class="dot" aria-hidden="true"></span>
-    <p>
-      <strong>Every AI step is stamped “on device.”</strong> Summaries, key
-      points, answers, embeddings, OCR — all generated on the Neural Engine.
-      No document content, query, or model output is transmitted off the
-      device, ever. See the <a href="privacy.html">privacy policy</a>.
-    </p>
-  </div>
-
-  <div class="cta-row">
-    <a class="appstore-badge" href="https://apps.apple.com/app/id6770402925" aria-label="Download Paperix on the App Store">
-      <svg class="apple-logo" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-      <span class="appstore-badge-text"><small>Download on the</small>App&nbsp;Store</span>
-    </a>
-    <a class="cta-quiet" href="index.html">← Back home</a>
-  </div>
-
-  <footer class="site">
-    <span><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></span>
-    <span>© 2026 Abhijit Bansal</span>
-  </footer>
-
-</div>
+<footer class="foot">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="support.html">Support</a></li>
+  </ul>
+  <p>This site sets no cookies and loads no scripts, fonts or images from anyone else. The documents shown are made up.</p>
+  <p>© 2026 Abhijit Bansal. Apple, Apple Intelligence, Apple Pencil, iCloud, iPad and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+</footer>
 </body>
 </html>

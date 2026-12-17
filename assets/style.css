@@ -1,252 +1,269 @@
-/* Paperix site theme — "Paper, Ink & Privacy".
-   Mirrors the app's own design system (Paperix/Theme.swift): warm cream
-   surfaces, deep warm-black ink, a single notary-red accent. Self-hosted
-   fonts (latin subsets, taken from the app's own bundled faces) — no
-   third-party requests, because the whole pitch is that nothing leaves
-   your device. Shared by index / features / privacy / support. */
+/* Paperix site. Coloured filing folders with cut index tabs.
+   One stylesheet for all four pages. No inline styles: the page's
+   Content-Security-Policy only allows this file. */
 
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/newsreader.woff2) format('woff2')}
-@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/newsreader-italic.woff2) format('woff2')}
-@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-regular.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-semibold.woff2) format('woff2')}
+@font-face{font-family:"Mona Sans";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/mona-sans.woff2) format("woff2")}
 
 :root{
-  --bg:#f4efe6;
-  --surface:#fcfaf4;
-  --surface-2:#ede6d5;
-  --border:rgba(22,20,15,.12);
-  --border-strong:rgba(22,20,15,.26);
-  --line:#e0d8c6;
-  --text:#16140f;
-  --text2:#3a352b;
-  --text-dim:#5e574a;
-  --text3:#7a7160;
-  --text4:#b7ae9c;
-  --stamp:#c5443a;
-  --stamp-deep:#a2362e;
-  --amber:#f0cf6a;
-  --amber-mark:rgba(240,207,106,.42);
-  /* Hover/press support tokens. --stamp-soft is a literal rgba (not color-mix)
-     so a parse failure can never fall the border back to currentColor ink.
-     --card-shadow is tinted with the warm ink, never neutral black. */
-  --stamp-soft:rgba(197,68,58,.45);
-  --card-shadow:rgba(22,20,15,.10);
-  /* One easing token. Critically damped, no overshoot — a hover or a press
-     carries no momentum, so bounce would be wrong (Apple: damping 1.0). */
-  --ease-out:cubic-bezier(.32,.72,0,1);
-  --font-display:'Newsreader',Georgia,serif;
-  --font-body:'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-  --font-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#1b1814;
-    --surface:#24201a;
-    --surface-2:#2e2820;
-    --border:rgba(240,234,214,.13);
-    --border-strong:rgba(240,234,214,.3);
-    --line:#2f2920;
-    --text:#f0ead6;
-    --text2:#c5bba1;
-    --text-dim:#9a8f79;
-    --text3:#8b8270;
-    --text4:#5a5142;
-    --stamp:#e36a5e;
-    --stamp-deep:#bf4c40;
-    --amber:#e6bf5a;
-    --amber-mark:rgba(230,191,90,.3);
-    --stamp-soft:rgba(227,106,94,.5);
-    --card-shadow:rgba(8,6,3,.5);
-  }
+  --red:#c5443a; --red-deep:#a5332a;
+  --petrol:#17646a;
+  --mustard:#f2b632;
+  --sky:#9fc9e8;
+  --night:#0d2f33;
+  --paper:#fff; --paper-ink:#14211f; --paper-soft:#4a5c5b; --paper-line:#d5dfde; --paper-tint:#edf3f3; --link:#0f5a60;
+  --marker:#ffe08a;
+  --gutter:clamp(20px,5vw,72px);
+  --page:1296px;
+  --edge:max(var(--gutter),calc((100vw - var(--page))/2));
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
 }
 
-*{box-sizing:border-box;margin:0;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:var(--font-body);font-size:17px;line-height:1.6;
-  padding:46px 24px 90px;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night)}
+html:has(.toc){scroll-behavior:smooth}
+body{font-family:"Mona Sans",system-ui,sans-serif;font-size:1.0625rem;line-height:1.55;color:var(--paper-ink);background:var(--night);overflow-x:clip;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;line-height:1.02;letter-spacing:-.03em;font-weight:780}
+p,li,dd{text-wrap:pretty}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ring,#fff);outline-offset:3px;border-radius:6px}
+::selection{background:var(--marker);color:#14211f}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:#fff;color:#14211f;padding:12px 18px;border-radius:10px;font-weight:650}
+.skip:focus{top:12px;--ring:#0d2f33}
+
+/* ---- Page tabs: the site navigation ---------------------------------- */
+/* Three sheets show behind the front folder. Each page names its own order. */
+.top{--s1:var(--petrol);--s2:var(--mustard);--s3:var(--sky);position:relative;background:var(--night);padding:20px var(--edge) 0;color:#fff;
+  background-image:linear-gradient(var(--s1),var(--s1)),linear-gradient(var(--s2),var(--s2)),linear-gradient(var(--s3),var(--s3));
+  background-size:100% 12px,100% 24px,100% 36px;background-position:0 100%;background-repeat:no-repeat}
+.top nav{display:flex;align-items:flex-end;gap:clamp(4px,1.6vw,22px)}
+.tab{--c:var(--night);--fg:#fff;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 clamp(13px,2.2vw,32px);color:var(--fg);text-decoration:none;font-weight:680;font-size:clamp(.9rem,.82rem + .4vw,1.1rem);white-space:nowrap;--ring:var(--fg)}
+.tab::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--c);border-radius:12px 12px 0 0;transform:perspective(60px) rotateX(9deg);transform-origin:50% 100%;transition:inset .35s var(--ease)}
+/* Inside the tab, where its own text colour always has contrast. */
+.tab:focus-visible{outline-offset:-7px}
+.tab img{width:30px;height:30px;border-radius:8px}
+.tab:first-child{margin-right:auto}
+@media (max-width:519px){.tab .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.tab:not([aria-current]):hover::before{inset:-6px 0 0}
+.tab-home{--c:var(--red)} .tab-features{--c:var(--petrol)} .tab-privacy{--c:var(--mustard);--fg:#2a1c00} .tab-support{--c:var(--sky);--fg:#0b2a33}
+.tab[aria-current]{min-height:60px}
+.on-home .tab-features,.on-features .tab-home,.on-privacy .tab-home,.on-support .tab-home{margin-bottom:11px}
+.on-home .tab-privacy,.on-features .tab-privacy,.on-privacy .tab-features,.on-support .tab-features{margin-bottom:23px}
+.on-home .tab-support,.on-features .tab-support,.on-privacy .tab-support,.on-support .tab-privacy{margin-bottom:35px}
+.on-features .top{--s1:var(--red);--s2:var(--mustard);--s3:var(--sky)}
+.on-privacy .top{--s1:var(--red);--s2:var(--petrol);--s3:var(--sky)}
+.on-support .top{--s1:var(--red);--s2:var(--petrol);--s3:var(--mustard)}
+
+/* ---- Folders ---------------------------------------------------------- */
+.folder{--c:var(--red);--fg:#fff;--ring:#fff;position:relative;isolation:isolate;background:var(--c);color:var(--fg);padding:clamp(64px,9vw,128px) var(--edge) clamp(72px,10vw,144px)}
+.folder + .folder{box-shadow:0 -10px 30px rgba(4,20,22,.22)}
+.red{--c:var(--red)}
+.petrol{--c:var(--petrol)}
+.mustard{--c:var(--mustard);--fg:#241800;--ring:#241800}
+.sky{--c:var(--sky);--fg:#0b2a33;--ring:#0b2a33}
+.night{--c:var(--night)}
+/* Section tab: a drawn mark, not a link, so it never reads as navigation. */
+.mark{position:absolute;bottom:calc(100% - 1px);left:calc(var(--edge) + var(--at,0px));width:clamp(84px,9vw,124px);height:clamp(36px,4vw,50px);display:grid;place-items:center;isolation:isolate;color:var(--fg)}
+.mark::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);border-radius:12px 12px 0 0;transform:perspective(60px) rotateX(9deg);transform-origin:50% 100%}
+.mark svg{width:24px;height:24px;margin-top:6px}
+.mustard .mark{--at:18vw} .sky .mark{--at:36vw} .night .mark{--at:9vw} .close .mark{--at:27vw}
+/* Set by home.js: a folder holds still at its end while the next covers it. */
+@media (prefers-reduced-motion:no-preference){.stacks .folder{position:sticky;top:min(0px,calc(100svh - var(--height,100svh)))}}
+
+.folder h2{font-size:clamp(2.5rem,1.4rem + 4.6vw,5.4rem);max-width:22ch}
+/* Heading and lede share one row when there is room for both. */
+@media (min-width:1060px){.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,5vw,80px);align-items:end}.head .lede{margin:0 0 .5em}.head h2{max-width:11ch}}
+.folder h2 span{display:block}
+.lede{font-size:clamp(1.15rem,1.05rem + .55vw,1.5rem);line-height:1.42;font-weight:460;max-width:34em;margin-top:clamp(18px,2vw,28px)}
+.note{font-size:.95rem;line-height:1.5;max-width:40em}
+
+/* ---- Actions ---------------------------------------------------------- */
+.get{display:inline-flex;align-items:center;min-height:60px;padding:0 28px;background:#fff;color:#14211f;border-radius:14px;font-weight:720;font-size:1.15rem;letter-spacing:-.01em;text-decoration:none;box-shadow:0 10px 24px rgba(60,8,4,.28);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.get:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(60,8,4,.34)}
+.get:active{transform:translateY(1px);box-shadow:0 5px 12px rgba(60,8,4,.3)}
+.terms{font-size:1rem;margin-top:14px;font-weight:480}
+.go{font-weight:680;text-underline-offset:.28em;text-decoration-thickness:2px}
+.go:hover{text-decoration-thickness:4px}
+
+/* ---- App screens ------------------------------------------------------ */
+.screen{border-radius:clamp(26px,3vw,40px);border:8px solid #14211f;background:#14211f;overflow:hidden;box-shadow:0 30px 60px rgba(8,20,22,.38)}
+.screen img{width:100%;background:#f5eee6;border-radius:clamp(18px,2.2vw,32px)}
+.screen.wide{border-radius:26px}.screen.wide img{border-radius:18px}
+
+/* ---- Home: front folder ---------------------------------------------- */
+.hero{padding-top:clamp(40px,6.4vw,92px);padding-bottom:0;overflow:clip}
+.hero h1{font-size:clamp(3.35rem,1.3rem + 8vw,7rem);line-height:.96;letter-spacing:-.038em;position:relative;z-index:1}
+.hero .lede{margin-top:0}
+.hero-copy{margin-top:28px;position:relative;z-index:3}
+.hero-copy .get{margin-top:26px}
+.hero-stage{position:relative;height:430px;margin:52px auto 0;width:min(100%,400px)}
+.hero-stage .screen{position:absolute;left:50%;top:0;width:270px;margin-left:-135px}
+.sheet-of{position:absolute;top:34px;width:270px;background:#fffefa;box-shadow:0 20px 44px rgba(60,8,4,.34);overflow:hidden;height:470px}
+.sheet-of img{width:100%}
+.sheet-a{left:-4px;transform:rotate(-7deg)} .sheet-b{right:-4px;transform:rotate(7deg)}
+.pocket{position:absolute;z-index:2;left:0;right:0;bottom:0;height:var(--pocket,96px);display:flex;filter:drop-shadow(0 -7px 12px rgba(60,8,4,.3))}
+.pocket i{flex:1;background:var(--red-deep);margin-right:-1px}
+.pocket i:last-child{margin:0 0 0 -1px}
+.pocket svg{flex:none;width:380px;height:100%;max-width:none;fill:var(--red-deep)}
+@media (min-width:960px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 430px;grid-template-rows:auto 232px;column-gap:24px;--pocket:232px;min-height:min(880px,calc(100svh - 96px));align-content:space-between}
+  .hero h1{grid-column:1;padding-bottom:48px}
+  .hero-copy{grid-column:1;grid-row:2;margin:0;align-self:center;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 44px;align-items:center;padding-right:20px}
+  .hero-copy .lede{font-size:clamp(1.15rem,.8rem + .8vw,1.45rem)}
+  .hero-copy .get{margin:0}
+  .hero-copy .terms{grid-column:2;margin:0;text-align:center}
+  .hero-copy .lede{grid-row:1/3}
+  .hero-stage{grid-column:2;grid-row:1/3;width:430px;height:auto;margin:0;min-height:620px}
+  .hero-stage .screen{width:312px;margin-left:-156px}
+  .sheet-of{width:340px;height:620px;top:44px}
+  .sheet-a{left:-30px}.sheet-b{right:-30px}
+  .pocket i:last-child{flex:none;width:calc(var(--edge) + 25px + 1px)}
 }
-.wrap{max-width:1080px;margin:0 auto}
-main.prose{max-width:740px}
+@media (min-width:960px) and (max-width:1219px){.hero h1{font-size:clamp(3.9rem,8vw,6rem)}.hero-copy{display:block}.hero-copy .get{margin-top:18px}.hero-copy .terms{display:none}}
 
-/* Keyboard affordance. One rule covers every link on every page — the site has
-   no buttons or form controls. Deliberately no border-radius here: browsers
-   already round the outline to the element's own radius, and setting one would
-   change the element's actual shape. --stamp is theme-aware, so this reads in
-   both light and dark. */
-a:focus-visible{outline:2px solid var(--stamp);outline-offset:3px}
-/* Background only, no colour override: ::selection is global, and forcing
-   --text would put page ink on the .tag badge (white on stamp) and on the
-   App Store badge (which inverts per theme). Leaving colour alone keeps each
-   element's own contrast. */
-::selection{background:var(--amber-mark)}
+/* ---- Home: search, runs in the page ----------------------------------- */
+.find{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,72px);margin-top:clamp(36px,4.5vw,64px)}
+.paper{background:var(--paper);color:var(--paper-ink);border-radius:14px;box-shadow:0 26px 60px rgba(4,30,33,.34);--ring:#17646a}
+.demo{padding:clamp(18px,2.6vw,36px)}
+.field{display:flex;align-items:center;gap:12px;border:2px solid var(--paper-ink);border-radius:12px;padding:0 16px;min-height:60px}
+.field svg{width:24px;height:24px;flex:none}
+.field input{flex:1;min-width:0;border:0;background:none;font-size:1.25rem;font-weight:560;height:56px;outline:0;caret-color:var(--red)}
+.field:focus-within{outline:3px solid #17646a;outline-offset:3px}
+.field input::placeholder{color:var(--paper-soft);opacity:1}
+.tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tries button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--paper-tint);font-weight:600;cursor:pointer;transition:background .2s var(--ease)}
+.tries button:hover{background:var(--marker);color:#14211f}
+.count{margin:22px 0 4px;font-weight:680}
+.hits{list-style:none;padding:0;min-height:9rem}
+.hits li{padding:16px 0;border-top:1px solid var(--paper-line)}
+.hits h3{font-size:1.1rem;letter-spacing:-.01em;font-weight:700;line-height:1.3}
+.hits p{color:var(--paper-soft);margin-top:4px}
+mark{background:var(--marker);color:#14211f;border-radius:3px;padding:.05em .15em;margin:0 -.1em;font-weight:640}
+.find-side .screen{max-width:310px;margin:0 auto}
+.demo-note{font-size:clamp(1.1rem,1rem + .5vw,1.4rem);line-height:1.42;font-weight:480;max-width:32em;margin-top:clamp(24px,3vw,40px)}
+@media (min-width:960px){.find{grid-template-columns:minmax(0,1fr) 320px;align-items:center}.find-side .screen{margin:0}}
 
-/* Type: let the browser avoid orphans. h1 is left out on purpose — both h1s
-   use hand-placed <br>s and balancing would fight the author's line breaks. */
-h2,h3,figcaption{text-wrap:balance}
-p{text-wrap:pretty}
+/* ---- Home: the lease --------------------------------------------------- */
+.asks{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:clamp(36px,4.5vw,64px);align-items:start}
+.lease{padding:clamp(24px,4vw,60px);border-radius:3px;font-family:"Times New Roman",Times,serif;font-size:1.06rem;line-height:1.5}
+.lease h3{font-size:1.65rem;letter-spacing:0;font-weight:700;border-bottom:2px solid;padding-bottom:12px}
+.lease h4{margin:20px 0 4px;font-size:1rem}
+.lease .meta{margin-top:12px;font-size:.98rem}
+.lease mark{font-weight:inherit;transition:background-color .35s var(--ease)}
+.qa{list-style:none;padding:0;display:grid;gap:14px}
+.qa li{border-radius:14px;background:rgba(255,255,255,.42);transition:background .3s var(--ease)}
+.qa h3{font-size:1.22rem;letter-spacing:-.015em;line-height:1.25;font-weight:720}
+.qa h3 button{all:unset;box-sizing:border-box;display:block;width:100%;padding:18px 22px;cursor:pointer;border-radius:14px}
+.qa h3 button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.qa h3 > span{display:block;padding:18px 22px}
+.qa div{padding:0 22px 20px}
+.qa div p + p{margin-top:10px;font-size:.95rem;font-weight:640}
+.picks .qa li.on{background:#fff}
+.picks .qa li:not(.on):hover{background:rgba(255,255,255,.66)}
+.picks .qa li:not(.on) div{display:none}
+.picks .lease mark:not(.on){background:transparent}
+.asks .note{margin-top:22px}
+@media (min-width:960px){.asks{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
 
-/* ---- Top navigation ---- */
-nav.site{font-family:var(--font-mono);font-size:12px;margin-bottom:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-nav.site img{width:27px;height:27px;border-radius:7px}
-nav.site .name{font-family:var(--font-display);font-size:19px;letter-spacing:.01em;color:var(--text);margin-right:auto}
-nav.site a{color:var(--text-dim);text-decoration:none;transition:color .16s var(--ease-out)}
-nav.site a:hover{color:var(--text)}
-/* Current page carried by colour alone was the only cue — add an underline so
-   it survives a colour-blind or high-contrast reading. */
-nav.site a[aria-current="page"]{color:var(--stamp);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+/* ---- Home: what leaves ------------------------------------------------- */
+.exits{margin-top:clamp(36px,4.5vw,60px);border-top:3px solid}
+.exits > div{display:grid;gap:6px clamp(24px,4vw,64px);padding:clamp(20px,2.4vw,32px) 0;border-bottom:1px solid rgba(11,42,51,.4)}
+.exits dt{text-wrap:balance;font-size:clamp(1.35rem,1.1rem + 1vw,2rem);font-weight:740;letter-spacing:-.022em;line-height:1.15}
+.exits dd{font-size:1.1rem;max-width:36em}
+.checks{margin-top:clamp(52px,6vw,88px);display:grid;gap:clamp(24px,3vw,56px)}
+.checks h3{font-size:clamp(1.7rem,1.3rem + 1.4vw,2.5rem)}
+.checks ol{padding:0;list-style:none;display:grid;gap:26px}
+.checks strong{display:block;font-size:1.2rem;font-weight:720;letter-spacing:-.012em}
+@media (min-width:860px){.exits > div{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.checks{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 
-/* ---- Page header / hero ---- */
-header.page{max-width:760px}
-.kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--stamp);font-weight:600}
-h1{font-family:var(--font-display);font-size:clamp(40px,6.4vw,66px);font-weight:400;line-height:1.04;letter-spacing:-.018em;margin:12px 0 16px}
-h1 em{font-style:italic;color:var(--text2)}
-.lead{font-size:19px;color:var(--text2);max-width:600px}
-.lead b{color:var(--text);font-weight:600}
+/* ---- Home: the rest ----------------------------------------------------- */
+.rest{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(40px,5vw,80px);margin-top:clamp(36px,4.5vw,60px)}
+.jobs{padding:0;list-style:none;font-size:clamp(1.3rem,1.1rem + .9vw,1.85rem);line-height:1.32;font-weight:640;letter-spacing:-.018em}
+.jobs li{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.24)}
+.jobs span{display:block;font-size:1.02rem;line-height:1.5;font-weight:440;letter-spacing:0;color:#c9dedf;margin-top:3px}
+.pads{position:relative}
+.pads .screen:last-child{position:absolute;width:34%;right:-2%;bottom:-40px;border-width:6px}
+.pads .wide{width:88%}
+.rest .go{display:inline-block;margin-top:28px}
+/* Two devices side by side are too small to read on a phone. */
+@media (max-width:759px){.pads .wide{display:none}.pads .screen:last-child{position:static;width:min(100%,280px);margin:0 auto;border-width:8px}}
+@media (min-width:960px){.rest{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}}
 
-/* On-device pill — echoes the app's badge */
-.ondevice{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-bottom:18px}
-.ondevice::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--stamp)}
+.close{padding-bottom:clamp(72px,9vw,128px)}
+.close h2{font-size:clamp(2.9rem,1.4rem + 6.4vw,7rem);line-height:.97;letter-spacing:-.038em}
+.close .get{margin-top:36px}
+.close > img{width:150px;height:150px;border-radius:34px;margin-bottom:36px;box-shadow:0 20px 44px rgba(60,8,4,.34)}
+@media (min-width:1060px){.close{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:48px;align-items:center}.close > img{grid-column:2;grid-row:1;width:340px;height:340px;border-radius:77px;margin:0}}
 
-/* Split hero: copy + device */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin:6px 0 10px}
-.hero-copy{min-width:0}
-.hero-art{display:flex;justify-content:center}
-@media (max-width:760px){
-  .hero{grid-template-columns:1fr;gap:26px}
-  .hero-art{order:-1}
+/* ---- Reading pages ------------------------------------------------------ */
+.intro{padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(44px,6vw,84px)}
+.intro h1{font-size:clamp(2.7rem,1.5rem + 5vw,6rem);max-width:14ch}
+.intro-row{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.fan{display:flex;justify-content:center;height:300px}
+.fan .screen{width:210px;flex:none;align-self:flex-start;margin:0 -22px}
+.fan .screen:nth-child(1){transform:translateY(44px)}
+.fan .screen:nth-child(2){z-index:1}
+.fan .screen:nth-child(3){transform:translateY(78px)}
+.has-fan{overflow:clip;padding-bottom:0}
+@media (min-width:1060px){.has-fan .intro-row{grid-template-columns:minmax(0,1fr) 560px;align-items:end}.has-fan .intro-copy{padding-bottom:84px}.fan{height:470px}.fan .screen{width:232px}}
+.file{background:var(--c);padding:0 clamp(0px,2.2vw,32px);position:relative;z-index:2}
+.leaf{grid-template-columns:minmax(0,1fr);background:var(--paper);color:var(--paper-ink);--ring:#17646a;border-radius:16px 16px 0 0;box-shadow:0 -14px 34px rgba(4,30,33,.2);max-width:1360px;margin:0 auto;padding:clamp(36px,5vw,80px) clamp(20px,5vw,72px) clamp(64px,8vw,120px);display:grid;gap:clamp(32px,5vw,88px)}
+.toc{font-weight:600;font-size:1rem}
+.toc ul{list-style:none;padding:0}
+.toc a{display:block;padding:9px 0;text-decoration:none;color:var(--paper-soft)}
+.toc a:hover{color:var(--paper-ink);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+@media (max-width:959px){.toc{border-bottom:1px solid var(--paper-line);padding-bottom:20px}.toc ul{columns:2;column-gap:24px}.toc a{padding:10px 0}}
+@media (min-width:960px){.leaf{grid-template-columns:220px minmax(0,1fr)}.toc ul{position:sticky;top:36px}}
+.prose{max-width:43rem}
+.prose h2{font-size:clamp(1.6rem,1.35rem + .9vw,2.15rem);line-height:1.12;letter-spacing:-.025em;margin:2.1em 0 .6em;scroll-margin-top:28px}
+.prose > h2:first-child{margin-top:0}
+.prose h3{font-size:1.2rem;line-height:1.3;letter-spacing:-.012em;font-weight:700;margin:1.8em 0 .4em;scroll-margin-top:28px}
+.prose h2 + h3{margin-top:0}
+.prose p,.prose ul{margin-bottom:1em}
+.prose ul{padding-left:1.2em}.prose li{margin-bottom:.4em}.prose li::marker{color:var(--link)}
+.leaf .prose a,.leaf dd a{color:var(--link);font-weight:600;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+.leaf .prose a:hover{text-decoration-thickness:3px}
+.leaf strong{font-weight:700}
+.brief{background:var(--paper-tint);border-radius:14px;padding:clamp(20px,3vw,34px);margin-bottom:2.4em}
+.brief dl{display:grid;gap:14px}
+.brief dt{font-weight:720}@media (max-width:619px){.brief dd{margin-top:-12px}}.brief dd{color:var(--paper-soft)}
+@media (min-width:620px){.brief dl{grid-template-columns:max-content 1fr;gap:12px 32px}}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--paper-tint);padding:.1em .35em;border-radius:5px}
+
+.group + .group{margin-top:clamp(56px,6vw,88px)}
+.group h2{font-size:clamp(1.9rem,1.5rem + 1.5vw,2.9rem);scroll-margin-top:28px}
+.group > p{margin-top:12px;max-width:40em;color:var(--paper-soft);font-size:1.1rem}
+.group dl{margin-top:24px;border-top:2px solid var(--paper-ink)}
+.group dl > div{display:grid;gap:4px 36px;padding:18px 0;border-bottom:1px solid var(--paper-line)}
+.group dt{font-weight:710;font-size:1.12rem;letter-spacing:-.012em;line-height:1.35}
+.group dd + dd{color:var(--paper-soft);font-size:.95rem;margin-top:6px}
+@media (min-width:760px){.group dl > div{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.group dd{grid-column:2}}
+
+/* ---- Footer ------------------------------------------------------------- */
+.foot{background:var(--night);color:#c9dedf;padding:clamp(40px,5vw,64px) var(--edge) 48px;position:relative;z-index:3;font-size:.95rem;--ring:#fff}
+.foot ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 28px}
+.foot li a{display:inline-block;padding:10px 0;color:#fff;font-weight:620;text-decoration:none}
+.foot li a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.foot p{margin-top:18px;max-width:62em;font-size:.875rem}
+
+/* Reading at night: only the paper turns dark, the folders keep their colour. */
+@media (prefers-color-scheme:dark){
+  .leaf{--paper:#10262a;--paper-ink:#eaf2f1;--paper-soft:#a9bfbf;--paper-line:#2b4548;--paper-tint:#1a3539;--link:#8fd0d4;--ring:#8fd0d4;color-scheme:dark}
 }
 
-/* ---- Buttons / CTAs ---- */
-.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:26px}
-/* Transitions are declared unconditionally; the transform *values* only ever
-   change inside the prefers-reduced-motion block at the bottom, so a
-   reduced-motion visitor gets the colour shift and never a moving element. */
-.cta{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:13px;font-weight:600;color:#fff;background:var(--stamp);padding:11px 18px;border-radius:7px;text-decoration:none;transition:background-color .16s var(--ease-out),transform .12s var(--ease-out)}
-.cta:hover{background:var(--stamp-deep)}
-.cta-quiet{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:13px;color:var(--text2);border:1px solid var(--border-strong);padding:10px 18px;border-radius:7px;text-decoration:none;transition:border-color .16s var(--ease-out),color .16s var(--ease-out),transform .12s var(--ease-out)}
-.cta-quiet:hover{border-color:var(--stamp);color:var(--stamp)}
-
-/* App Store badge — black pill (light) / white pill (dark), per Apple guidance */
-.appstore-badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #000;border-radius:11px;padding:8px 17px 8px 15px;line-height:1;text-decoration:none;transition:background-color .16s var(--ease-out),border-color .16s var(--ease-out),transform .12s var(--ease-out)}
-.appstore-badge:hover{background:#1a1a1a;border-color:#1a1a1a}
-.appstore-badge .apple-logo{width:20px;height:25px;flex:none}
-.appstore-badge-text{display:flex;flex-direction:column;align-items:flex-start;font-family:var(--font-body);font-weight:600;font-size:18px;letter-spacing:-.01em}
-.appstore-badge-text small{font-weight:400;font-size:10.5px;letter-spacing:.02em;opacity:.92}
-@media (prefers-color-scheme: dark){
-  .appstore-badge{background:#fff;color:#000;border-color:#fff}
-  .appstore-badge:hover{background:#e8e8e8;border-color:#e8e8e8}
+/* One entrance: the papers rise out of the front pocket. */
+@media (prefers-reduced-motion:no-preference){
+  .hero-stage .screen{animation:rise 1s var(--ease) backwards}
+  .sheet-a{animation:rise-a 1.15s var(--ease) backwards}
+  .sheet-b{animation:rise-b 1.15s var(--ease) backwards}
+  @keyframes rise{from{transform:translateY(190px)}}
+  @keyframes rise-a{from{transform:translateY(260px) rotate(0)}}
+  @keyframes rise-b{from{transform:translateY(260px) rotate(0)}}
 }
-
-/* ---- Section headings with stamp-accented rule ---- */
-h2{font-family:var(--font-display);font-size:31px;font-weight:400;margin:50px 0 4px;letter-spacing:-.01em}
-.rule{height:1px;background:var(--border-strong);margin:7px 0 20px;position:relative}
-.rule::before{content:"";position:absolute;left:0;top:-1px;width:60px;height:3px;background:var(--stamp)}
-h3{font-size:17px;font-weight:600;margin:24px 0 6px}
-
-/* ---- Prose ---- */
-p{margin:0 0 15px}
-/* Scoped to p/li rather than `main p` because features.html has no <main> and
-   support.html's mailto sits in header.page — both were rendering as default
-   browser blue, which is near-unreadable on the dark surface. Nav, footer and
-   CTA links live in spans/divs, so they are untouched by this. */
-p a,li a{color:var(--stamp);text-decoration:none;border-bottom:1px solid rgba(197,68,58,.28);border-bottom-color:color-mix(in srgb,var(--stamp) 32%,transparent);transition:color .16s var(--ease-out),border-color .16s var(--ease-out)}
-p a:hover,li a:hover{border-bottom-color:var(--stamp)}
-ul,ol{padding-left:22px;margin:0 0 15px}
-li{margin-bottom:7px}
-code{font-family:var(--font-mono);font-size:13px;background:var(--surface-2);padding:1px 6px;border-radius:4px;color:var(--text)}
-.muted{color:var(--text-dim)}
-.small{font-size:14px}
-.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--text3)}
-.lede{font-size:19px;color:var(--text2)}
-mark{background:var(--amber-mark);color:inherit;padding:0 2px;border-radius:2px}
-
-/* ---- Card grid ---- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:13px}
-/* Cards sit flat at rest — the warm-paper look depends on it. They only lift
-   on hover, and the shadow is tinted with the page's own ink rather than
-   neutral black, so it reads as paper on paper in both themes. */
-.ve-card{border:1px solid var(--border);background:var(--surface);padding:16px 18px;border-radius:6px;position:relative;transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out),transform .2s var(--ease-out)}
-.ve-card:hover{border-color:var(--stamp-soft);box-shadow:0 6px 20px var(--card-shadow)}
-.ve-card h3{font-size:16px;font-weight:600;margin:0 0 5px;padding-right:50px}
-.ve-card p{font-size:14px;color:var(--text2);margin:0;line-height:1.5}
-.tag{position:absolute;top:15px;right:15px;font-family:var(--font-mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;background:var(--stamp);color:#fff;padding:2px 7px;border-radius:3px;text-transform:uppercase}
-@media (prefers-color-scheme: dark){.tag{color:var(--bg)}}
-.how{margin-top:9px;font-family:var(--font-mono);font-size:11px;color:var(--text3);line-height:1.5}
-
-/* ---- Device frame (screenshots + GIFs) ---- */
-.device{border-radius:30px;overflow:hidden;border:1px solid var(--border-strong);background:var(--text);box-shadow:0 18px 50px rgba(22,20,15,.18),0 3px 10px rgba(22,20,15,.10);position:relative}
-@media (prefers-color-scheme: dark){.device{box-shadow:0 18px 50px rgba(0,0,0,.5)}}
-.device img{width:100%;height:auto;display:block}
-.hero-art .device{width:min(252px,68vw)}
-
-/* Demo GIF + screenshot rows */
-.demorow{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin:30px 0 8px}
-.demo-fig{width:min(232px,72vw);margin:0}
-.demo-fig .device{border-radius:28px}
-.demo-fig figcaption{font-family:var(--font-mono);font-size:11px;color:var(--text3);margin-top:11px;line-height:1.45;text-align:center}
-.demo-fig figcaption b{color:var(--stamp);font-weight:600}
-.gifnote{font-family:var(--font-mono);font-size:11px;color:var(--text3);margin:14px 0 6px;text-align:center}
-.banner-note{margin-top:16px}
-
-/* Screenshot gallery (smaller, denser) */
-.shotrow{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:28px 0 6px}
-.shot-fig{width:min(196px,42vw);margin:0}
-.shot-fig .device{border-radius:24px}
-.shot-fig figcaption{font-family:var(--font-mono);font-size:10.5px;color:var(--text3);margin-top:9px;line-height:1.4;text-align:center}
-
-/* ---- Privacy banner block ---- */
-.privacyband{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:18px 20px;margin:26px 0;display:flex;gap:14px;align-items:flex-start}
-.privacyband .dot{width:9px;height:9px;border-radius:50%;background:var(--stamp);flex:none;margin-top:7px}
-.privacyband p{margin:0;font-size:15px;color:var(--text2)}
-.privacyband strong{color:var(--text)}
-
-/* Same dot-accent language as .privacyband, not a border-left tab — one
-   accent device for "here's a callout" instead of two competing ones. */
-.callout{background:var(--surface);border-radius:8px;padding:14px 18px;margin:22px 0;font-size:15px;color:var(--text2);display:flex;gap:12px;align-items:flex-start}
-.callout::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--stamp);flex:none;margin-top:6px}
-
-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-family:var(--font-mono);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
-
-/* ---- Footer ---- */
-footer.site{margin-top:58px;border-top:1px solid var(--border);padding-top:16px;font-family:var(--font-mono);font-size:11.5px;color:var(--text3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-footer.site a{color:inherit;text-decoration:none;transition:color .16s var(--ease-out)}
-footer.site a:hover{color:var(--text)}
-
-@media (max-width:600px){
-  body{padding:34px 18px 72px}
-  h1{font-size:38px}
-  .lead{font-size:18px}
-}
-@media (prefers-reduced-motion: no-preference){
-  /* fill-mode is `backwards`, NOT `both`. `both` keeps the final keyframe
-     (transform:none) applied forever after the animation ends, which silently
-     beats the hover lift below. `backwards` still holds the from-state through
-     the delay window, so nothing flashes in before its turn. */
-  .ve-card,.demo-fig,.shot-fig{animation:rise .45s var(--ease-out) backwards}
-  @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-
-  /* CSS-only stagger — no JS is allowed here, so the cascade is hand-written.
-     :nth-child restarts inside every .grid / .demorow / .shotrow, so each
-     section reveals on its own rather than the whole page at once. 35ms step,
-     capped at 280ms of total spread: a reveal, not a page flash, and short
-     enough that no card is still waiting when the eye arrives. */
-  .ve-card:nth-child(2),.demo-fig:nth-child(2),.shot-fig:nth-child(2){animation-delay:35ms}
-  .ve-card:nth-child(3),.demo-fig:nth-child(3),.shot-fig:nth-child(3){animation-delay:70ms}
-  .ve-card:nth-child(4),.demo-fig:nth-child(4),.shot-fig:nth-child(4){animation-delay:105ms}
-  .ve-card:nth-child(5),.demo-fig:nth-child(5),.shot-fig:nth-child(5){animation-delay:140ms}
-  .ve-card:nth-child(6),.demo-fig:nth-child(6),.shot-fig:nth-child(6){animation-delay:175ms}
-  .ve-card:nth-child(7),.demo-fig:nth-child(7),.shot-fig:nth-child(7){animation-delay:210ms}
-  .ve-card:nth-child(8),.demo-fig:nth-child(8),.shot-fig:nth-child(8){animation-delay:245ms}
-  .ve-card:nth-child(n+9),.demo-fig:nth-child(n+9),.shot-fig:nth-child(n+9){animation-delay:280ms}
-
-  /* Every transform lives in this block, so a reduced-motion visitor keeps the
-     colour/border/shadow feedback and never sees anything move. */
-  .ve-card:hover{transform:translateY(-2px)}
-  .cta:active,.cta-quiet:active,.appstore-badge:active{transform:translateY(1px)}
-}
+@media (prefers-reduced-motion:reduce){html:has(.toc){scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
+@media print{.top,.foot,.toc,.fan{display:none}.leaf{--paper:#fff;--paper-ink:#000;--paper-soft:#333;--paper-line:#ccc;--paper-tint:#fff;--link:#000;color-scheme:light;display:block;box-shadow:none}.file,.folder,body,html{background:#fff;color:#000}.jobs span{color:#333}.get{border:2px solid;box-shadow:none}.mark{display:none}}
+.folder-petrol{--c:var(--petrol)}.folder-mustard{--c:var(--mustard)}.folder-sky{--c:var(--sky)}
