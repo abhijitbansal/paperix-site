@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy: Paperix</title>
-  <meta name="description" content="Paperix collects nothing. It has no server and no account, and your scans stay on your device unless you share them, turn on iCloud sync or open a link.">
+  <meta name="description" content="Paperix collects nothing. It has no server and no account, and your scans stay on your device unless you share them, use them through Siri or a shortcut, turn on iCloud sync or open a link.">
   <meta name="theme-color" content="#0d2f33">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paperix">
   <meta property="og:title" content="Paperix privacy policy">
-  <meta property="og:description" content="Paperix collects nothing. It has no server and no account, and your scans stay on your device unless you share them, turn on iCloud sync or open a link.">
+  <meta property="og:description" content="Paperix collects nothing. It has no server and no account, and your scans stay on your device unless you share them, use them through Siri or a shortcut, turn on iCloud sync or open a link.">
   <meta property="og:url" content="https://abhijitbansal.github.io/paperix-site/privacy.html">
   <meta property="og:image" content="https://abhijitbansal.github.io/paperix-site/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="A red filing folder that reads: Your papers are nobody else’s business. Paperix.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Paperix privacy policy">
-  <meta name="twitter:description" content="Paperix collects nothing. It has no server and no account, and your scans stay on your device unless you share them, turn on iCloud sync or open a link.">
+  <meta name="twitter:description" content="Paperix collects nothing. It has no server and no account, and your scans stay on your device unless you share them, use them through Siri or a shortcut, turn on iCloud sync or open a link.">
   <meta name="twitter:image" content="https://abhijitbansal.github.io/paperix-site/assets/og-image.png">
 
   <link rel="icon" type="image/png" href="assets/favicon-32.png">
@@ -49,7 +49,7 @@
 <main id="main">
   <section class="folder mustard intro">
     <h1>Privacy policy</h1>
-    <p class="lede">Paperix is a document-scanning app for iPhone and iPad. It has no server and no account. Nothing leaves your device unless you share it, turn on iCloud sync (which uses your own Apple iCloud), or tap a link or address that Paperix found in a scan.</p>
+    <p class="lede">Paperix is a document-scanning app for iPhone and iPad. It has no server and no account. Nothing leaves your device unless you share it, use it through Siri or a shortcut, turn on iCloud sync (which uses your own Apple iCloud), or tap a link or address that Paperix found in a scan.</p>
     <p class="terms">Last updated <time datetime="2026-12-16">16 December 2026</time></p>
   </section>
   <div class="file folder-mustard"><div class="leaf">
@@ -59,14 +59,15 @@
         <dt>Collected by Paperix</dt><dd>Nothing</dd>
         <dt>Kept on your device</dt><dd>Scans, enhanced copies, original page images, recognized text, summaries, a search index that holds passages of your scans’ text, what the widget shows (scan names, folder names and thumbnails) and a diagnostic log</dd>
         <dt>Sent to your iCloud</dt><dd>Scans, enhanced copies, folders and Trash, only if you turn on sync. Apple’s own iCloud Backup and iCloud Photos can also copy what Paperix saved</dd>
-        <dt>Sent to anyone else</dt><dd>Only what you share, a problem report you send us, or a link or address you tap</dd>
+        <dt>Sent to anyone else</dt><dd>Only what you share, what you pass on through Siri or a shortcut, a problem report you send us, or a link or address you tap</dd>
       </dl></div>
       <h2 id="what-paperix-collects">What Paperix collects</h2>
       <p><strong>Nothing.</strong> There are no accounts, no analytics, no crash-reporting SDK, no advertising identifiers and no third-party libraries. Enhance Pages runs an open-source image model that is built into the app and works entirely on your device.</p>
-      <p>The app has no networking code of its own, so it cannot send your data to us or to anyone else. Besides what you share yourself, Paperix sends data off your device in only two ways, and you start both:</p>
+      <p>The app has no networking code of its own, so it cannot send your data to us or to anyone else. Besides what you share yourself, your data can leave your device in only three ways, and you start each of them:</p>
       <ul>
         <li><strong>iCloud sync</strong>, which is optional and goes to your own Apple iCloud. It never goes to a Paperix server, because there isn’t one.</li>
         <li><strong>Opening a link or address from a scan</strong>, described under “Links and addresses in a scan”.</li>
+        <li><strong>Siri and shortcuts</strong>, which receive what you ask Paperix for through them, described under “Siri and Shortcuts”.</li>
       </ul>
       <p>Device backups and iCloud Photos are Apple services. If you use them, they can also copy what Paperix saved. The sections below say what.</p>
       <h2 id="where-your-scans-live">Where your scans live</h2>
@@ -116,22 +117,24 @@
       <p>The Home Screen widget shows the names, folder names and thumbnails of your most recent scans, and hides them while App Lock is on. Paperix keeps those details for up to six scans in a container on your device that only Paperix and its own extensions can read.</p>
       <p>The Share and “Save to Paperix” extensions copy the file you send into the same container. The app imports it the next time it opens. The “Extract Text” extension recognizes text on your device.</p>
       <h2 id="text-recognition">Text recognition</h2>
-      <p>After each scan, Paperix runs Apple’s on-device text recognition (<code>VNRecognizeTextRequest</code>) so that you can search your PDFs. The recognized text goes into the PDF as an invisible layer. A copy with its layout is kept in the app’s Application Support folder on this device. Paperix does not send the text anywhere.</p>
+      <p>After each scan, Paperix runs Apple’s on-device text recognition (<code>VNRecognizeTextRequest</code>) so that you can search your PDFs. The recognized text goes into the PDF as an invisible layer. A copy with its layout is kept in the app’s Application Support folder on this device. Paperix does not send the text anywhere by itself.</p>
       <h2 id="on-device-ai">On-device AI</h2>
       <p>Summaries, key points, follow-up questions and Ask Paperix run entirely on your device, using Apple’s Foundation Models and Natural Language frameworks. Paperix does not send any document content, embedding, question or answer to us or to anyone else. Siri and shortcuts that you use can receive some of it, as described under “Siri and Shortcuts”.</p>
       <p>To answer quickly, Paperix keeps a search index in its Application Support folder. It holds passages of your scans’ text and their embedding vectors. The index is outside your library, so it never syncs, but a device backup can include it.</p>
       <p>iOS may need to download Apple’s models for these features once. Paperix sends nothing from your scans for that.</p>
       <p>These features need a device that supports Apple Intelligence. On other devices they are hidden, and the rest of Paperix works the same. Paperix may still build the search index on those devices.</p>
       <h2 id="siri-and-shortcuts">Siri and Shortcuts</h2>
-      <p>Paperix adds actions to Siri and to Apple’s Shortcuts app. They hand over your data only when you use them.</p>
+      <p>Paperix adds actions to Siri and to Apple’s Shortcuts app. They hand over your data only when you, or an automation you set up, use them.</p>
       <ul>
         <li><strong>Ask Paperix by voice.</strong> Siri hears your question and receives the answer so that it can speak it.</li>
         <li><strong>Find Scans</strong> gives your shortcut the scans it finds, with their names, folder names and dates.</li>
         <li><strong>Get Text from Scan</strong> gives it the text of a scan.</li>
         <li><strong>Get PDF from Scan</strong> gives it the PDF file.</li>
         <li><strong>Ask Paperix</strong> gives it the answer to your question.</li>
+        <li><strong>Scan Document</strong> opens the scanner.</li>
+        <li><strong>Save to Paperix</strong> keeps the files your shortcut gives it, like any other scan.</li>
       </ul>
-      <p>When you set up a shortcut, Paperix lists your scan and folder names so that you can choose from them. What you pass on to another action goes wherever that action sends it. Paperix itself sends nothing.</p>
+      <p>When you set up a shortcut, Paperix lists your scan and folder names so that you can choose from them. A shortcut keeps the name of the scan or folder you choose. What you pass on to another action goes wherever that action sends it. Paperix itself sends nothing.</p>
       <p>Find Scans, Get Text from Scan, Get PDF from Scan and Ask Paperix do not work while App Lock is turned on, and Paperix then lists no names.</p>
       <h2 id="diagnostics-and-reporting-a-problem">Diagnostics and reporting a problem</h2>
       <p>Paperix keeps a small diagnostic log in its Application Support folder. It holds technical events such as error codes, timings and crash details, with the names of your scans and folders, including names you typed. Paperix can name a scan from its title, so the log can contain words from your scans. You can read the log in About. Paperix never sends it by itself, but a device backup can include it.</p>
