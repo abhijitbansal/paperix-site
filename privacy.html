@@ -53,7 +53,7 @@
     <p class="terms">Last updated <time datetime="2026-12-16">16 December 2026</time></p>
   </section>
   <div class="file folder-mustard"><div class="leaf">
-    <nav class="toc" aria-label="On this page"><ul><li><a href="#what-paperix-collects">What Paperix collects</a></li><li><a href="#where-your-scans-live">Where your scans live</a></li><li><a href="#icloud-sync">iCloud sync</a></li><li><a href="#when-you-delete-a-scan">When you delete a scan</a></li><li><a href="#camera-photos-contacts-and-calendar">Camera, Photos, Contacts and Calendar</a></li><li><a href="#links-and-addresses-in-a-scan">Links and addresses in a scan</a></li><li><a href="#face-id-and-app-lock">Face ID and App Lock</a></li><li><a href="#widget-and-share-extensions">Widget and share extensions</a></li><li><a href="#text-recognition">Text recognition</a></li><li><a href="#on-device-ai">On-device AI</a></li><li><a href="#diagnostics-and-reporting-a-problem">Diagnostics and reporting a problem</a></li><li><a href="#children">Children</a></li><li><a href="#changes-to-this-policy">Changes to this policy</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <nav class="toc" aria-label="On this page"><ul><li><a href="#what-paperix-collects">What Paperix collects</a></li><li><a href="#where-your-scans-live">Where your scans live</a></li><li><a href="#icloud-sync">iCloud sync</a></li><li><a href="#when-you-delete-a-scan">When you delete a scan</a></li><li><a href="#camera-photos-contacts-and-calendar">Camera, Photos, Contacts and Calendar</a></li><li><a href="#links-and-addresses-in-a-scan">Links and addresses in a scan</a></li><li><a href="#face-id-and-app-lock">Face ID and App Lock</a></li><li><a href="#widget-and-share-extensions">Widget and share extensions</a></li><li><a href="#text-recognition">Text recognition</a></li><li><a href="#on-device-ai">On-device AI</a></li><li><a href="#siri-and-shortcuts">Siri and Shortcuts</a></li><li><a href="#diagnostics-and-reporting-a-problem">Diagnostics and reporting a problem</a></li><li><a href="#children">Children</a></li><li><a href="#changes-to-this-policy">Changes to this policy</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     <div class="prose">
       <div class="brief"><dl>
         <dt>Collected by Paperix</dt><dd>Nothing</dd>
@@ -118,10 +118,21 @@
       <h2 id="text-recognition">Text recognition</h2>
       <p>After each scan, Paperix runs Apple’s on-device text recognition (<code>VNRecognizeTextRequest</code>) so that you can search your PDFs. The recognized text goes into the PDF as an invisible layer. A copy with its layout is kept in the app’s Application Support folder on this device. Paperix does not send the text anywhere.</p>
       <h2 id="on-device-ai">On-device AI</h2>
-      <p>Summaries, key points, follow-up questions and Ask Paperix run entirely on your device, using Apple’s Foundation Models and Natural Language frameworks. No document content, embedding, question or answer is sent to Paperix or to anyone else.</p>
+      <p>Summaries, key points, follow-up questions and Ask Paperix run entirely on your device, using Apple’s Foundation Models and Natural Language frameworks. Paperix does not send any document content, embedding, question or answer to us or to anyone else. Siri and shortcuts that you use can receive some of it, as described under “Siri and Shortcuts”.</p>
       <p>To answer quickly, Paperix keeps a search index in its Application Support folder. It holds passages of your scans’ text and their embedding vectors. The index is outside your library, so it never syncs, but a device backup can include it.</p>
       <p>iOS may need to download Apple’s models for these features once. Paperix sends nothing from your scans for that.</p>
       <p>These features need a device that supports Apple Intelligence. On other devices they are hidden, and the rest of Paperix works the same. Paperix may still build the search index on those devices.</p>
+      <h2 id="siri-and-shortcuts">Siri and Shortcuts</h2>
+      <p>Paperix adds actions to Siri and to Apple’s Shortcuts app. They hand over your data only when you use them.</p>
+      <ul>
+        <li><strong>Ask Paperix by voice.</strong> Siri hears your question and receives the answer so that it can speak it.</li>
+        <li><strong>Find Scans</strong> gives your shortcut the scans it finds, with their names, folder names and dates.</li>
+        <li><strong>Get Text from Scan</strong> gives it the text of a scan.</li>
+        <li><strong>Get PDF from Scan</strong> gives it the PDF file.</li>
+        <li><strong>Ask Paperix</strong> gives it the answer to your question.</li>
+      </ul>
+      <p>When you set up a shortcut, Paperix lists your scan and folder names so that you can choose from them. What you pass on to another action goes wherever that action sends it. Paperix itself sends nothing.</p>
+      <p>Find Scans, Get Text from Scan, Get PDF from Scan and Ask Paperix do not work while App Lock is turned on, and Paperix then lists no names.</p>
       <h2 id="diagnostics-and-reporting-a-problem">Diagnostics and reporting a problem</h2>
       <p>Paperix keeps a small diagnostic log in its Application Support folder. It holds technical events such as error codes, timings and crash details, with the names of your scans and folders, including names you typed. Paperix can name a scan from its title, so the log can contain words from your scans. You can read the log in About. Paperix never sends it by itself, but a device backup can include it.</p>
       <p>If you choose “Report a problem”, Paperix opens a message to Paperix support in your own mail app or the share sheet. You read it and send it yourself. Paperix never sends anything by itself.</p>
